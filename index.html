@@ -10,15 +10,12 @@
 
 <style>
 :root {
-  color-scheme:dark;
-  --bg:#0b1018;
-  --panel:#141e2b;
-  --line:#2b3b4e;
-  --text:#edf3fb;
-  --muted:#9eafc2;
-  --gold:#d9ad58;
+  color-scheme: dark;
+
+  --glass-appearance: dark;
+  --glass-accent: #4b9eff;
+  --glass-font: "Product Sans", sans-serif;
 }
-* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -33,6 +30,8 @@ h1 { font-size:27px; margin-bottom:5px; }
 h2 { font-size:18px; }
 p { color:var(--muted); }
 
+
+
 .panel {
   background:var(--panel);
   border:1px solid var(--line);
@@ -44,7 +43,7 @@ p { color:var(--muted); }
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:13px;
+  gap:50px;
 }
 
 label {
@@ -123,26 +122,155 @@ button:disabled { opacity:.5; }
   border-color:#ff7f00;
 }
 
+
+/* =====================================================
+   ASTRODIAMOND — SUGERENCIAS LIQUID GLASS
+===================================================== */
+
+.place-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+/* Panel flotante */
+/* ASTRODIAMOND — APERTURA Y CIERRE ELÁSTICOS */
+
+
+/* ASTRODIAMOND — PANEL FLOTANTE LIQUID GLASS */
+
 .suggestions {
-  position:absolute;
-  z-index:5;
-  width:100%;
-  background:#172333;
-  border:1px solid var(--line);
-  border-radius:9px;
-  overflow:hidden;
+  position: fixed;
+  z-index: 2147483647;
+
+  max-height: 260px;
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background: rgba(17, 29, 48, 0.82);
+  border: 1px solid rgba(180, 210, 255, 0.24);
+  border-radius: 15px;
+
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    0 12px 35px rgba(0,0,0,0.35),
+    0 0 18px rgba(75,158,255,0.08);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform-origin: top center;
+  transform: translateY(-9px) scale(.96);
+
+  transition:
+    opacity .22s ease,
+    transform .38s cubic-bezier(.2,.8,.2,1),
+    visibility 0s linear .38s;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(150,190,240,.35) transparent;
 }
 
+.suggestions[hidden] {
+  display: none;
+}
+
+.suggestions.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    opacity .22s ease,
+    transform .38s cubic-bezier(.2,.8,.2,1),
+    visibility 0s;
+
+  animation: suggestionSpring .48s cubic-bezier(.18,.89,.32,1.22);
+}
+
+@keyframes suggestionSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(-9px) scale(.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.015);
+  }
+  85% {
+    transform: translateY(-1px) scale(.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestions,
+  .suggestions.is-open {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* Cada localidad */
 .suggestions button {
-  display:block;
-  width:100%;
-  text-align:left;
-  border:0;
-  border-bottom:1px solid var(--line);
-  border-radius:0;
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+
+  text-align: left;
+  color: #f2f6ff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(180,210,255,.12);
+  border-radius: 0;
+
+  cursor: pointer;
+  transition:
+    background .22s ease,
+    padding-left .22s ease,
+    color .22s ease;
 }
 
-.place-wrap { position:relative; }
+.suggestions button:last-child {
+  border-bottom: 0;
+}
+
+/* Respuesta al tocar o seleccionar */
+.suggestions button:active {
+  background: rgba(100,160,230,.25);
+  padding-left: 21px;
+}
+
+/* Realce al pasar el cursor */
+@media (hover: hover) {
+  .suggestions button:hover {
+    background: rgba(100,160,230,.16);
+    padding-left: 20px;
+  }
+}
+
+/* Respeto a la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .suggestions {
+    animation: none;
+  }
+
+  .suggestions button {
+    transition: none;
+  }
+}
+
 
 .period {
   display:flex;
@@ -269,17 +397,293 @@ h5 {
 h1 {
     text-align: center;
 }
+
+/* Suavizado de gráfica: etiqueta arriba e interruptor abajo */
+.smoothing-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* Botón Liquid Glass de navegación */
+.period > glass-button {
+  display: inline-flex;
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  max-width: 42px;
+  height: 42px;
+  padding: 0;
+  margin-top: 18px;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.period > glass-button img {
+  display: block;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+body {
+  background:
+    linear-gradient(
+      rgba(3, 5, 18, 0.48),
+      rgba(3, 5, 18, 0.62)
+    ),
+    url("https://gazeta-n1.ru/upload/iblock/d61/klq3d2lm68o1cabv6pyi74dh8dirbv82.jpg")
+    center center / cover fixed no-repeat;
+}
+
+
+/* Selectores con estética Liquid Glass */
+.panel select {
+  background: rgba(35, 55, 85, 0.30);
+  color: #f2f6ff;
+  border: 1px solid rgba(180, 210, 255, 0.24);
+  border-radius: 12px;
+  padding: 11px 38px 11px 13px;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.13),
+    0 4px 14px rgba(0,0,0,0.12);
+  transition: border-color .2s, background .2s,
+              box-shadow .2s;
+}
+
+/* Al tocar o seleccionar */
+.panel select:focus {
+  outline: none;
+  background: rgba(55, 85, 125, 0.42);
+  border-color: rgba(125, 185, 255, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(75,158,255,0.13),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+/* Opciones del desplegable */
+.panel select option {
+  background: #111a2c;
+  color: #f2f6ff;
+}
+
+
+/* Liquid Glass para fecha y hora */
+.panel input[type="date"],
+.panel input[type="time"],
+.panel input[type="datetime-local"] {
+  color-scheme: dark;
+  background: rgba(35, 55, 85, 0.30);
+  color: #f2f6ff;
+  border: 1px solid rgba(180, 210, 255, 0.24);
+  border-radius: 12px;
+  padding: 11px 13px;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.13),
+    0 4px 14px rgba(0,0,0,0.12);
+  transition: background .2s, border-color .2s,
+              box-shadow .2s;
+}
+
+/* Efecto al seleccionar */
+.panel input[type="date"]:focus,
+.panel input[type="time"]:focus,
+.panel input[type="datetime-local"]:focus {
+  outline: none;
+  background: rgba(55, 85, 125, 0.42);
+  border-color: rgba(125, 185, 255, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(75,158,255,0.13),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+/* Icono del calendario y reloj */
+.panel input[type="date"]::-webkit-calendar-picker-indicator,
+.panel input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: .85;
+  cursor: pointer;
+}
+
+/* Texto interior */
+.panel input[type="date"]::-webkit-datetime-edit,
+.panel input[type="time"]::-webkit-datetime-edit,
+.panel input[type="datetime-local"]::-webkit-datetime-edit {
+  color: #f2f6ff;
+}
+
+/* EVITAR QUE LAS TARJETAS SE SOLAPEN CON LAS SUGERENCIAS */
+
+glass-surface.panel {
+  position: relative;
+  overflow: visible;
+}
+
+glass-surface.panel:first-child {
+  z-index: 20;
+}
+
+glass-surface.panel:nth-child(2) {
+  z-index: 1;
+}
+
+/* ASTRODIAMOND — INPUT LUGAR DE NACIMIENTO */
+#place {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+
+  padding: 11px 14px;
+
+  color: #ffffff;
+  font-family: "Product Sans", sans-serif;
+  font-size: 15px;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(180, 210, 255, 0.22);
+  border-radius: 12px;
+
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 3px 12px rgba(0, 0, 0, 0.12);
+
+  outline: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Texto del placeholder */
+#place::placeholder {
+  color: rgba(220, 230, 245, 0.48);
+}
+
+/* Al tocar o escribir */
+#place:focus {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(110, 175, 255, 0.65);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 3px rgba(75, 158, 255, 0.12),
+    0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.suggestions {
+  z-index: 1000;
+}
+
+.logo-header {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  width: 100%;
+  padding: 20px 0 10px;
+  margin-top: -20px;
+}
+
+.logo-header::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100%;
+  pointer-events: none;
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgba(0,0,0,.8) 45%,
+    rgba(0,0,0,.35) 75%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgba(0,0,0,.8) 45%,
+    rgba(0,0,0,.35) 75%,
+    transparent 100%
+  );
+}
+
+.header-logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 50%;
+  max-width: 50%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.period > glass-button#refresh {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: max-content;
+  max-width: none;
+  padding: 0 18px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   ASTRODIAMOND — OVERSCROLL ELÁSTICO GLOBAL
+===================================================== */
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+.results-scroll,
+.chart-wrap {
+  overscroll-behavior: auto;
+  touch-action: pan-x pan-y;
+}
+
+/* Preparar las zonas que recibirán el estiramiento */
+main,
+#results,
+#chart > svg {
+  will-change: transform;
+}
 </style>
+
 </head>
 
 <body>
 <main>
     
-<img
-  class="header-logo"
-  src="https://raw.githubusercontent.com/IMAGESARCH/AstroDiamond/refs/heads/main/AstroDiamondLOGO.png"
-  alt="AstroDiamond"
->
+<div class="logo-header">
+  <img
+    class="header-logo"
+    src="https://raw.githubusercontent.com/IMAGESARCH/AstroDiamond/refs/heads/main/AstroDiamondLOGO.png"
+    alt="AstroDiamond"
+  >
+</div>
 
 <h1>Tránsitos de carta natal</h1>
 <p>Nuestra herramienta permite visualizar los tránsitos de una carta natal en cualquier fecha. A diferencia de <a href="https://grupovenus.com/">Grupo Venus</a> que tiene un límite de tiempo en el plan gratuito, nuestra herramienta permite visualizar en cualquier fecha totalmente gratis.<br>
@@ -289,7 +693,19 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 <br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
 <br><br>Un proyecto de <a href="https://oracleweb.netlify.app/">Oracle Web</a>.</p>
 
-<section class="panel">
+<glass-surface
+  class="panel"
+  radius="15"
+  material="regular"
+  appearance="dark"
+  refraction="24"
+  bezel="12"
+  dispersion="0.12"
+  specular="0.7"
+  tint="rgba(30, 65, 100, 0.12)"
+  interactive
+  style="display:block; padding:18px; margin:16px 0;"
+>
 <h2>Datos de nacimiento</h2>
 
 <div class="grid">
@@ -315,30 +731,43 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 <p id="placeInfo">Al escribir la localidad, debe seleccionar la localidad que aparecen en las sugerencias.<br>Si no conoce la hora de nacimiento, déjelo por defecto, lo que equivale a menos precisión en algunos tránsitos.</p>
 
 <div class="actions">
-  <button class="primary" id="calculate">
+<glass-button id="calculate">
     Calcular tránsitos
-  </button>
+  </glass-button>
 </div>
 
 <div id="status" class="status">
   <font color="grey">Esperando datos de nacimiento.</font>
 </div>
-</section>
+</glass-surface>
 
-<section class="panel">
+<glass-surface
+  class="panel"
+  radius="15"
+  material="regular"
+  appearance="dark"
+  refraction="24"
+  bezel="12"
+  dispersion="0.12"
+  specular="0.7"
+  tint="rgba(30, 65, 100, 0.12)"
+  interactive
+  style="display:block; padding:18px; margin:16px 0;"
+>
 <h2>GRÁFICA DE TRÁNSITOS</h2>
 <h5>Periodo 3 días antes y 3 días después de la fecha a mostrar.</h5>
 
+<input type="hidden" id="step" value="12">
 <div class="period">
 <!-- Retroceder una semana -->
-<button id="previous" title="Retroceder una semana">
-  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-left.png" hight="10" width="auto">
-</button>
+<glass-button id="previous" title="Retroceder una semana">
+  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-left.png" hight="20" width="auto">
+</glass-button>
 
 <!-- Retroceder un día -->
-<button id="previousDay" title="Retroceder un día">
-  <img src="https://img.icons8.com/ios-filled//ffffff/10000/back.png" hight="10" width="auto">
-</button>
+<glass-button id="previousDay" title="Retroceder un día">
+  <img src="https://img.icons8.com/ios-filled//ffffff/10000/back.png" hight="20" width="auto">
+</glass-button>
 
 <!-- Selector de fecha -->
 <div>
@@ -347,19 +776,22 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 </div>
 
 <!-- Avanzar un día -->
-<button id="nextDay" title="Avanzar un día">
-  <img src="https://img.icons8.com/ios-filled/ffffff/10000/forward--v1.png" hight="10" width="auto">
-</button>
+
+<glass-button id="nextDay" title="Avanzar un día">
+  <img
+    src="https://img.icons8.com/ios-filled/ffffff/10000/forward--v1.png" height="20" width="auto">
+</glass-button>
+
 
 <!-- Avanzar una semana -->
-<button id="next" title="Avanzar una semana">
-  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-right.png" hight="10" width="auto">
-</button>
+<glass-button id="next" title="Avanzar una semana">
+  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-right.png" hight="20" width="auto">
+</glass-button>
 
 <!-- Ir al día actual -->
-<button id="today" title="Ir al día actual">
-  <img src="https://img.icons8.com/ios-glyphs/ffffff/10000/final-state.png" hight="10" width="auto">
-</button>
+<glass-button id="today" title="Ir al día actual">
+  <img src="https://img.icons8.com/ios-glyphs/ffffff/10000/final-state.png" hight="20" width="auto">
+</glass-button>
 
   <div>
     <label>Orbe máximo</label>
@@ -368,27 +800,17 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
     </select>
   </div>
 
-  <div>
-    <label>Frecuencia de cálculo</label>
-    <select id="step">
-      <option value="1">Cada hora</option>
-      <option value="3">Cada 3 horas</option>
-      <option value="6">Cada 6 horas</option>
-      <option value="12" selected>Cada 12 horas</option>
-      
-    </select>
-  </div>
+<div class="smoothing-control">
+  <label>Suavizado de gráfica</label>
 
-  <div>
-    <label>Estilo de curva</label>
-    <select id="curveStyle">
-      <option value="exact">Exacto</option>
-      <option value="smooth">Suave</option>
-      <option value="verySmooth" selected>Muy suave</option>
-    </select>
-  </div>
+  <glass-switch
+    id="graphSmoothing"
+    checked
+    aria-label="Activar suavizado de gráfica">
+  </glass-switch>
+</div>
 
-  <button id="refresh">Actualizar</button>
+  <glass-button id="refresh">Actualizar</glass-button>
 </div>
 
 <div class="legend">
@@ -406,9 +828,21 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 <br><br>
 Los astros están ordenados en la gráfica por duración. Los tránsitos menos importantes suelen ser las lunaciones ya que duran unas horas. Los astros más importantes son desde Saturno a Plutón, ya que la duración de tránsito suele ser mayor, éstos influyen profundamente en el nativo. Los tránsitos de media duración; Sol, y desde Mercurio a Júpiter también se toman en cuenta. Si desea ver todas las lunaciones es recomendable seleccionar la opción de frecuencia de actualización cada hora, lo que hará tardar más en cargar los datos y la suavidad de la gráfica disminuirá. La línea roja vertical indica el tiempo actual Hora y Día activando el resplandor de un tránsito en su máxima influencia actual si así fuera, para una finalidad orientativa. La línea azul vertical es fija y apunta a las 12 del medio día fuera del día actual, éste no activa el resplandor de cúspide porque no está relacionado con una energía actual.
 </p>
-</section>
+</glass-surface>
 
-<section class="panel">
+<glass-surface
+  class="panel"
+  radius="15"
+  material="regular"
+  appearance="dark"
+  refraction="24"
+  bezel="12"
+  dispersion="0.12"
+  specular="0.7"
+  tint="rgba(30, 65, 100, 0.12)"
+  interactive
+  style="display:block; padding:18px; margin:16px 0;"
+>
   <h2>Aspectos encontrados</h2>
 
   <div class="results-scroll">
@@ -416,7 +850,7 @@ Los astros están ordenados en la gráfica por duración. Los tránsitos menos i
       Esperando datos de nacimiento.
     </div>
   </div>
-</section>
+</glass-surface>
 
 </main>
 
@@ -578,6 +1012,7 @@ let calculating = false;
 
 const $ = id => document.getElementById(id);
 
+
 function setStatus(message,type="info") {
   const status=$("status");
 
@@ -640,52 +1075,142 @@ async function searchLocation(query) {
   }));
 }
 
+
 let searchTimer;
+let searchRequestId = 0;
 
-$("place").addEventListener("input",()=>{
-  clearTimeout(searchTimer);
-  locationData=null;
+/* DESPLEGABLE FLOTANTE SOBRE TODAS LAS TARJETAS */
 
-  const query=$("place").value.trim();
+const suggestionsBox = $("suggestions");
 
-  if(query.length<3) {
-    $("suggestions").hidden=true;
-    return;
+// Sacamos el menú de glass-surface.
+document.body.appendChild(suggestionsBox);
+
+function positionSuggestions() {
+  const rect = $("place").getBoundingClientRect();
+
+  suggestionsBox.style.top = (rect.bottom + 9) + "px";
+  suggestionsBox.style.left = rect.left + "px";
+  suggestionsBox.style.width = rect.width + "px";
+}
+
+function openSuggestions() {
+  positionSuggestions();
+  suggestionsBox.hidden = false;
+
+  requestAnimationFrame(() => {
+    suggestionsBox.classList.add("is-open");
+  });
+}
+
+
+function closeSuggestions() {
+  suggestionsBox.classList.remove("is-open");
+
+  setTimeout(() => {
+    if (!suggestionsBox.classList.contains("is-open")) {
+      suggestionsBox.hidden = true;
+      suggestionsBox.innerHTML = "";
+    }
+  }, 400);
+}
+
+
+window.addEventListener("scroll", () => {
+  if (!suggestionsBox.hidden) {
+    positionSuggestions();
   }
+}, true);
 
-  searchTimer=setTimeout(async()=>{
+window.addEventListener("resize", () => {
+  if (!suggestionsBox.hidden) {
+    positionSuggestions();
+  }
+});
+
+/* BUSCADOR DE LOCALIDADES LIQUID GLASS */
+
+$("place").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+
+  const requestId = ++searchRequestId;
+  locationData = null;
+
+  const query = $("place").value.trim();
+  const box = $("suggestions");
+
+  if (query.length < 3) {
+  closeSuggestions();
+  return;
+}
+
+  searchTimer = setTimeout(async () => {
     try {
-      const places=await searchLocation(query);
-      const box=$("suggestions");
+      const places = await searchLocation(query);
 
-      box.innerHTML="";
+      // Evitar mostrar resultados de búsquedas anteriores.
+      if (requestId !== searchRequestId) return;
 
-      places.forEach(place=>{
-        const button=document.createElement("button");
-        button.textContent=place.name;
+      box.innerHTML = "";
 
-        button.onclick=()=>{
-          locationData=place;
-          $("place").value=place.name;
+      places.forEach(place => {
+        const button = document.createElement("button");
 
-          $("placeInfo").textContent=
-            "Latitud: "+place.latitude+
-            " · Longitud: "+place.longitude+
-            " · Zona: "+place.timezone;
+        button.type = "button";
+        button.textContent = place.name;
+        button.setAttribute("role", "option");
 
-          box.hidden=true;
+        button.onclick = () => {
+          locationData = place;
+
+          $("place").value = place.name;
+
+          $("placeInfo").textContent =
+            "Latitud: " + place.latitude +
+            " · Longitud: " + place.longitude +
+            " · Zona: " + place.timezone;
+
+          closeSuggestions();
         };
 
         box.appendChild(button);
       });
 
-      box.hidden=places.length===0;
+      if (places.length > 0) {
+  positionSuggestions();
+  openSuggestions();
+} else {
+  closeSuggestions();
+}
 
-    } catch(error) {
-      $("placeInfo").textContent=
+    } catch (error) {
+      if (requestId !== searchRequestId) return;
+
+      closeSuggestions();
+
+      $("placeInfo").textContent =
         "No se pudo consultar la localidad.";
     }
-  },400);
+
+  }, 400);
+});
+
+/* Cerrar sugerencias con Escape — Liquid Glass */
+$("place").addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeSuggestions();
+    $("place").blur();
+  }
+});
+
+/* Cerrar al tocar fuera — Liquid Glass */
+document.addEventListener("click", event => {
+  if (
+    !event.target.closest(".place-wrap") &&
+    !suggestionsBox.contains(event.target)
+  ) {
+    closeSuggestions();
+  }
 });
 
 /* =====================================================
@@ -1675,7 +2200,9 @@ ${svgSymbol(
         ? "retro"+rowIndex
         : "direct"+rowIndex;
 
-const curveStyle = $("curveStyle").value;
+const curveStyle = $("graphSmoothing").checked
+  ? "verySmooth"
+  : "exact";
 
 const path = buildCurvePath(
   segment,
@@ -2049,6 +2576,17 @@ $("today").disabled=false;
 $("calculate").onclick=calculate;
 $("refresh").onclick=calculate;
 
+$("graphSmoothing").addEventListener("change", () => {
+
+  // Vibración instantánea al cambiar de estado.
+  if (navigator.vibrate) {
+    navigator.vibrate(25);
+  }
+
+  // Actualizar la gráfica.
+  calculate();
+
+});
 
 /* =====================================================
    RETROCEDER UNA SEMANA
@@ -2142,6 +2680,240 @@ $("today").onclick = () => {
   }
 })();
 
+
+/* =====================================================
+   ASTRODIAMOND — MOTOR DE ESTIRAMIENTO ELÁSTICO
+===================================================== */
+
+(function initElasticOverscroll() {
+
+  let startX = 0;
+  let startY = 0;
+  let activeTarget = null;
+  let activeAxis = null;
+  let activeOrigin = null;
+
+  const MAX_STRETCH = 55;
+  const STRETCH_FACTOR = 0.22;
+
+  function getTarget(axis, originalTarget) {
+
+    // Desplazamiento horizontal de la gráfica.
+    if (axis === "x") {
+      const chart = originalTarget.closest(".chart-wrap");
+
+      if (
+        chart &&
+        chart.scrollWidth > chart.clientWidth + 1
+      ) {
+        return {
+          element: chart,
+          content: chart.querySelector("svg"),
+          type: "horizontal"
+        };
+      }
+
+      // Desplazamiento horizontal de la tabla.
+      const results = originalTarget.closest(".results-scroll");
+
+      if (
+        results &&
+        results.scrollWidth > results.clientWidth + 1
+      ) {
+        return {
+          element: results,
+          content: $("results"),
+          type: "horizontal"
+        };
+      }
+
+      return null;
+    }
+
+    // Desplazamiento vertical de aspectos encontrados.
+    const results = originalTarget.closest(".results-scroll");
+
+    if (
+      results &&
+      results.scrollHeight > results.clientHeight + 1
+    ) {
+      return {
+        element: results,
+        content: $("results"),
+        type: "vertical"
+      };
+    }
+
+    // Desplazamiento vertical de toda la página.
+    return {
+      element: document.scrollingElement,
+      content: document.querySelector("main"),
+      type: "page"
+    };
+  }
+
+  function isAtEdge(target, axis, delta) {
+
+    const element = target.element;
+
+    if (target.type === "page") {
+
+      const maxScroll =
+        element.scrollHeight - window.innerHeight;
+
+      if (axis === "y") {
+        return delta > 0
+          ? window.scrollY <= 0
+          : window.scrollY >= maxScroll - 1;
+      }
+
+      return false;
+    }
+
+    if (axis === "y") {
+
+      const maxScroll =
+        element.scrollHeight - element.clientHeight;
+
+      return delta > 0
+        ? element.scrollTop <= 0
+        : element.scrollTop >= maxScroll - 1;
+    }
+
+    const maxScroll =
+      element.scrollWidth - element.clientWidth;
+
+    return delta > 0
+      ? element.scrollLeft <= 0
+      : element.scrollLeft >= maxScroll - 1;
+  }
+
+  function applyStretch(target, axis, delta) {
+
+    const content = target.content;
+
+    if (!content) return;
+
+    const distance = Math.min(
+      Math.abs(delta) * STRETCH_FACTOR,
+      MAX_STRETCH
+    );
+
+    const scale = 1 + distance / 1800;
+
+    const direction = delta > 0 ? 1 : -1;
+
+    content.style.transition = "none";
+
+    if (axis === "y") {
+
+      content.style.transformOrigin =
+        direction > 0 ? "center top" : "center bottom";
+
+      content.style.transform =
+        `translate3d(0, ${distance * direction * 0.35}px, 0) scaleY(${scale})`;
+
+    } else {
+
+      content.style.transformOrigin =
+        direction > 0 ? "left center" : "right center";
+
+      content.style.transform =
+        `translate3d(${distance * direction * 0.35}px, 0, 0) scaleX(${scale})`;
+    }
+  }
+
+  function releaseStretch() {
+
+    if (!activeTarget || !activeTarget.content) return;
+
+    const content = activeTarget.content;
+
+    content.style.transition =
+      "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+
+    content.style.transform =
+      "translate3d(0, 0, 0) scale(1)";
+
+    activeTarget = null;
+    activeAxis = null;
+    activeOrigin = null;
+  }
+
+  document.addEventListener("touchstart", event => {
+
+    if (event.touches.length !== 1) return;
+
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+
+    activeTarget = null;
+    activeAxis = null;
+
+  }, { passive: true });
+
+  document.addEventListener("touchmove", event => {
+
+    if (event.touches.length !== 1) return;
+
+    const touch = event.touches[0];
+
+    const deltaX = touch.clientX - startX;
+    const deltaY = touch.clientY - startY;
+
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 5) {
+      return;
+    }
+
+    const axis =
+      Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
+
+    const delta = axis === "x" ? deltaX : deltaY;
+
+    const target = getTarget(axis, event.target);
+
+    if (!target || !target.content) {
+      releaseStretch();
+      return;
+    }
+
+    if (!isAtEdge(target, axis, delta)) {
+      releaseStretch();
+      return;
+    }
+
+    if (
+      activeTarget &&
+      (
+        activeTarget.content !== target.content ||
+        activeAxis !== axis
+      )
+    ) {
+      releaseStretch();
+    }
+
+    activeTarget = target;
+    activeAxis = axis;
+
+    applyStretch(target, axis, delta);
+
+  }, { passive: false });
+
+  document.addEventListener("touchend", releaseStretch, {
+    passive: true
+  });
+
+  document.addEventListener("touchcancel", releaseStretch, {
+    passive: true
+  });
+
+})();
 </script>
+
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js">
+</script>
+
 </body>
 </html>
