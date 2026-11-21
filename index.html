@@ -685,6 +685,15 @@ main,
 #chart > svg {
   will-change: transform;
 }
+
+
+glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
 </style>
 
 </head>
@@ -747,8 +756,8 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 
 <div class="actions">
 <glass-button id="calculate">
-    Calcular tránsitos
-  </glass-button>
+  <span class="glass-button-label">Calcular tránsitos</span>
+</glass-button>
 </div>
 
 <div id="status" class="status">
@@ -832,8 +841,9 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
   </glass-switch>
 </div>
 
-  <glass-button id="refresh">Actualizar</glass-button>
-</div>
+<glass-button id="refresh">
+  <span class="glass-button-label">Actualizar</span>
+</glass-button>
 
 <div class="legend">
   <span class="gold">Gráfica</span>
