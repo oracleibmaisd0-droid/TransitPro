@@ -300,6 +300,21 @@ button:disabled { opacity:.5; }
 
 .period input,.period select { width:auto; }
 
+.frequency-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.frequency-control label {
+  margin-bottom: 0;
+}
+
+.frequency-control select {
+  width: auto;
+}
+
 .chart-wrap {
   overflow-x:auto;
   background:#09111b;
@@ -757,7 +772,6 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
 <h2>GRÁFICA DE TRÁNSITOS</h2>
 <h5>Periodo 3 días antes y 3 días después de la fecha a mostrar.</h5>
 
-<input type="hidden" id="step" value="12">
 <div class="period">
 <!-- Retroceder una semana -->
 <glass-button id="previous" title="Retroceder una semana">
@@ -799,6 +813,14 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
       <option value="1" selected>1°</option>
     </select>
   </div>
+  
+  <div class="frequency-control">
+  <label for="step">Frecuencia de actualización</label>
+  <select id="step">
+    <option value="1">Cada hora</option>
+    <option value="12" selected>Cada 12 horas</option>
+  </select>
+</div>
 
 <div class="smoothing-control">
   <label>Suavizado de gráfica</label>
@@ -2622,6 +2644,10 @@ $("today").disabled=false;
 
 $("calculate").onclick=calculate;
 $("refresh").onclick=calculate;
+
+$("step").addEventListener("change", () => {
+  if(natal.length) calculate();
+});
 
 $("graphSmoothing").addEventListener("change", () => {
 
