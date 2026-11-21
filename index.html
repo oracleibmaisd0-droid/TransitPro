@@ -1916,6 +1916,55 @@ Object.entries(aspectColors).forEach(([aspect,color])=>{
     `;
   });
 
+/* =====================================================
+   TRANSICIÓN PROGRESIVA DE LA FRANJA BLANCA
+===================================================== */
+
+rows.forEach((row,index)=>{
+
+  const stops = row.points.map(point=>`
+    <stop
+      offset="${point.index/(data.length-1)*100}%"
+      stop-color="#ffffff"
+      stop-opacity="${point.retrograde ? 1 : 0}"
+    />
+  `).join("");
+
+  svg+=`
+    <!-- Intensidad horizontal del estado retrógrado -->
+    <linearGradient
+      id="retroMaskGradient${index}"
+      gradientUnits="userSpaceOnUse"
+      x1="${left}" y1="0"
+      x2="${width-right}" y2="0">
+      ${stops}
+    </linearGradient>
+
+    <!-- Máscara que controla cuánto blanco aparece -->
+    <mask
+      id="retroMask${index}"
+      maskUnits="userSpaceOnUse"
+      x="${left}" y="${top}"
+      width="${plotWidth}" height="${height}"
+      style="mask-type:alpha">
+
+      <rect
+        x="${left}" y="${top}"
+        width="${plotWidth}" height="${height}"
+        fill="url(#retroMaskGradient${index})"/>
+    </mask>
+
+    <!-- Degradado vertical blanco original en su orientación -->
+    <linearGradient
+      id="retroWhite${index}"
+      x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".88"/>
+    </linearGradient>
+  `;
+});
+
   /* Filtro luminoso para las curvas y sus puntos máximos. */
   svg+=`
     <filter id="transitGlow"
@@ -2187,18 +2236,14 @@ ${svgSymbol(
       base-(1-point.orb/VISUAL_MAX_ORB)*amplitude;
 
     let segment=[];
-    let segmentRetro=null;
 
     function flushSegment() {
       if(segment.length<2) {
         segment=[];
-        segmentRetro=null;
         return;
       }
 
-      const gradientId=segmentRetro
-        ? "retro"+rowIndex
-        : "direct"+rowIndex;
+      const gradientId="direct"+rowIndex;
 
 const curveStyle = $("graphSmoothing").checked
   ? "verySmooth"
@@ -2220,6 +2265,15 @@ const path = buildCurvePath(
         <path d="${area}"
               fill="url(#${gradientId})"
               stroke="none"/>`;
+              
+      /* Franja blanca retrógrada con transición progresiva */
+svg+=`
+  <path
+    d="${area}"
+    fill="url(#retroWhite${rowIndex})"
+    mask="url(#retroMask${rowIndex})"
+    stroke="none"/>
+`;        
 
       // Resplandor de toda la curva cuando se alcanza su máximo.
       if(glowActive) {
@@ -2247,7 +2301,6 @@ const path = buildCurvePath(
       });
 
       segment=[];
-      segmentRetro=null;
     }
 
     const visibleLimit=Math.min(
@@ -2283,16 +2336,10 @@ row.points.forEach(point=>{
 
   if(visible) {
 
-    /* Separar los tramos directos y retrógrados. */
-    if(
-      segment.length &&
-      segmentRetro!==point.retrograde
-    ) {
-      flushSegment();
-    }
+
 
     if(!segment.length) {
-      segmentRetro=point.retrograde;
+      
 
       /* Interpolar el punto exacto de entrada. */
       if(
