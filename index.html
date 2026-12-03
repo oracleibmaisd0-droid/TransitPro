@@ -3,726 +3,647 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planetas por casas astrológicas</title>
 <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
-<title>Tránsitos de carta natal</title>
-<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/Transitopro/refs/heads/main/Tr%C3%A1nsito.png">
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/Casas/refs/heads/main/Casas.png">
 
 <style>
 :root {
   color-scheme: dark;
-
   --glass-appearance: dark;
   --glass-accent: #4b9eff;
   --glass-font: "Product Sans", sans-serif;
+
+  --bg:#090d16;
+  --panel:rgba(20,29,45,.48);
+  --panel2:rgba(30,45,65,.40);
+  --text:#e8eef8;
+  --muted:#8d9bb0;
+  --accent:#4b9eff;
+  --border:rgba(255,255,255,.12);
 }
 
 * {
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-body {
-  padding: 20px;
-  background:var(--bg);
-  color:var(--text);
-  font-family: 'Product Sans', sans-serif;
-}
-
-main {
-  width: 100%;
-  max-width: 1100px;
-  min-width: 0;
-  margin: 0 auto;
-}
-
-main { max-width:1100px; margin:auto; }
-h1 { font-size:27px; margin-bottom:5px; }
-h2 { font-size:18px; }
-p { color:var(--muted); }
-
-
-
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:18px;
-  margin:16px 0;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:50px;
-}
-
-label {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:6px;
-}
-
-input,select {
-  width:100%;
-  padding:11px;
-  border-radius:9px;
-  border:1px solid var(--line);
-  background:#0b1420;
-  color:white;
-  font:inherit;
-}
-
-button {
-  border:1px solid #43566c;
-  background:#203247;
-  color:white;
-  border-radius:9px;
-  padding:10px 15px;
-  cursor:pointer;
-  font-weight:600;
-}
-
-button.primary {
-  background:#d9ad58;
-  color:#17120a;
-  border:0;
-}
-
-button:disabled { opacity:.5; }
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  align-items:center;
-  margin-top:15px;
-}
-
-.status {
-  background:#0b1420;
-  border-radius:9px;
-  padding:12px;
-  margin-top:14px;
-  font-size:13px;
-  border:1px solid transparent;
-}
-
-/* Verde: Cálculo terminado */
-.status.success {
-  color:#00ff00;
-  border-color:#00ff00;
-}
-
-/* Azul: Calculando */
-.status.info {
-  color:#0000ff;
-  border-color:#0000ff;
-}
-
-/* Rojo: Error */
-.status.error {
-  color:#ff0000;
-  border-color:#ff0000;
-}
-
-/* Naranja: Error por falta de datos */
-.status.warning {
-  color:#ff7f00;
-  border-color:#ff7f00;
-}
-
-
-/* =====================================================
-   ASTRODIAMOND — SUGERENCIAS LIQUID GLASS
-===================================================== */
-
-.place-wrap {
-  position: relative;
-  z-index: 10;
-}
-
-/* Panel flotante */
-/* ASTRODIAMOND — APERTURA Y CIERRE ELÁSTICOS */
-
-
-/* ASTRODIAMOND — PANEL FLOTANTE LIQUID GLASS */
-
-.suggestions {
-  position: fixed;
-  z-index: 2147483647;
-
-  max-height: 260px;
-  overflow-y: auto;
-  box-sizing: border-box;
-
-  background: rgba(17, 29, 48, 0.82);
-  border: 1px solid rgba(180, 210, 255, 0.24);
-  border-radius: 15px;
-
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.14),
-    0 12px 35px rgba(0,0,0,0.35),
-    0 0 18px rgba(75,158,255,0.08);
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transform-origin: top center;
-  transform: translateY(-9px) scale(.96);
-
-  transition:
-    opacity .22s ease,
-    transform .38s cubic-bezier(.2,.8,.2,1),
-    visibility 0s linear .38s;
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba(150,190,240,.35) transparent;
-}
-
-.suggestions[hidden] {
-  display: none;
-}
-
-.suggestions.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-
-  transition:
-    opacity .22s ease,
-    transform .38s cubic-bezier(.2,.8,.2,1),
-    visibility 0s;
-
-  animation: suggestionSpring .48s cubic-bezier(.18,.89,.32,1.22);
-}
-
-@keyframes suggestionSpring {
-  0% {
-    opacity: 0;
-    transform: translateY(-9px) scale(.96);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(2px) scale(1.015);
-  }
-  85% {
-    transform: translateY(-1px) scale(.995);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .suggestions,
-  .suggestions.is-open {
-    animation: none;
-    transition: none;
-  }
-}
-
-
-/* Cada localidad */
-.suggestions button {
-  display: block;
-  width: 100%;
-  padding: 13px 15px;
-
-  text-align: left;
-  color: #f2f6ff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 400;
-
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(180,210,255,.12);
-  border-radius: 0;
-
-  cursor: pointer;
-  transition:
-    background .22s ease,
-    padding-left .22s ease,
-    color .22s ease;
-}
-
-.suggestions button:last-child {
-  border-bottom: 0;
-}
-
-/* Respuesta al tocar o seleccionar */
-.suggestions button:active {
-  background: rgba(100,160,230,.25);
-  padding-left: 21px;
-}
-
-/* Realce al pasar el cursor */
-@media (hover: hover) {
-  .suggestions button:hover {
-    background: rgba(100,160,230,.16);
-    padding-left: 20px;
-  }
-}
-
-/* Respeto a la preferencia de movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  .suggestions {
-    animation: none;
-  }
-
-  .suggestions button {
-    transition: none;
-  }
-}
-
-
-.period {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:10px;
-}
-
-.period > button {
-  margin-top:18px;
-}
-
-.period > button {
-  align-self:center;
-  height:42px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.period > button img {
-  display:block;
-  width:15px;
-  height:15px;
-  object-fit:contain;
-}
-
-.period input,.period select { width:auto; }
-
-.frequency-control {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.frequency-control label {
-  margin-bottom: 0;
-}
-
-.frequency-control select {
-  width: auto;
-}
-
-.chart-wrap {
-  overflow-x:auto;
-  background:#09111b;
-  border:1px solid var(--line);
-  border-radius:10px;
-  margin-top:15px;
-}
-
-.chart-wrap svg {
-  display:block;
-  width:100%;
-  min-width:0;
-  height:auto;
-}
-
-#chart {
-  width:100%;
   box-sizing:border-box;
 }
 
-.legend {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:12px;
+body {
+  margin:0;
+  padding:20px;
+
+  background:
+    linear-gradient(
+      rgba(5,9,18,.48),
+      rgba(5,9,18,.65)
+    ),
+    url("https://img.magnific.com/premium-photo/glass-ball-with-planets-universe-it_727939-1323.jpg")
+    center center / cover fixed no-repeat;
+
+  background-color:var(--bg);
+
+  color:var(--text);
+  font-family:'Product Sans',sans-serif;
+
+  -webkit-font-smoothing:antialiased;
 }
 
-.gold { color:var(--gold); }
-
-.empty {
-  padding:25px;
-  color:var(--muted);
-  text-align:center;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:13px;
-}
-
-/* Área desplazable de aspectos encontrados */
-.results-scroll {
-  max-height:60vh;
-  overflow-y:auto;
-  overflow-x:auto;
-  overscroll-behavior:contain;
-  border-radius:8px;
-}
-
-.results-scroll table {
-  width:100%;
-  min-width:520px;
-}
-
-.results-scroll thead th {
-  position:sticky;
-  top:0;
-  background:var(--panel);
-  z-index:2;
-}
-
-.header-logo {
-  display: block;
-  width: 50%;
-  max-width: 50%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 10px;
-}
-
-/* Mantener los encabezados visibles al desplazarse */
-#results thead th {
-  position:sticky;
-  top:0;
-  background:var(--panel);
-  z-index:2;
-}
-
-td,th {
-  padding:9px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-}
-
-th { color:var(--muted); }
-
-@media(max-width:600px) {
-  body {
-    padding: 10px;
-  }
-
-  main {
-    width: 100%;
-    max-width: none;
-  }
-
-  .panel {
-    width: 100%;
-    min-width: 0;
-    padding: 13px;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-}
-
-p {
-    text-align: justify;
-}
-
-h5 {
-    text-align: justify;
+main {
+  max-width:1100px;
+  margin:auto;
 }
 
 h1 {
-    text-align: center;
+  font-size:24px;
+  margin:5px 0 8px;
 }
 
-/* Suavizado de gráfica: etiqueta arriba e interruptor abajo */
-.smoothing-control {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+h2 {
+  font-size:17px;
+  margin:0 0 16px;
 }
 
-/* Botón Liquid Glass de navegación */
-.period > glass-button {
-  display: inline-flex;
-  flex: 0 0 42px;
-  width: 42px;
-  min-width: 42px;
-  max-width: 42px;
-  height: 42px;
-  padding: 0;
-  margin-top: 18px;
-  align-self: center;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  vertical-align: middle;
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:22px;
 }
 
-.period > glass-button img {
-  display: block;
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-  pointer-events: none;
+.panel {
+  position:relative;
+  display:block;
+
+  background:transparent;
+  border:0;
+  border-radius:15px;
+
+  padding:18px;
+  margin:16px 0;
+
+  overflow:visible;
 }
 
-body {
-  background:
-    linear-gradient(
-      rgba(3, 5, 18, 0.48),
-      rgba(3, 5, 18, 0.62)
-    ),
-    url("https://gazeta-n1.ru/upload/iblock/d61/klq3d2lm68o1cabv6pyi74dh8dirbv82.jpg")
-    center center / cover fixed no-repeat;
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+}
 
-/* Selectores con estética Liquid Glass */
-.panel select {
-  background: rgba(35, 55, 85, 0.30);
-  color: #f2f6ff;
-  border: 1px solid rgba(180, 210, 255, 0.24);
-  border-radius: 12px;
-  padding: 11px 38px 11px 13px;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+input, select {
+  width:100%;
+  min-height:43px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:11px;
+  padding:10px 12px;
+  background:rgba(24,38,57,.45);
+  color:var(--text);
+  font-family:'Product Sans',sans-serif;
+  font-size:14px;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.13),
-    0 4px 14px rgba(0,0,0,0.12);
-  transition: border-color .2s, background .2s,
-              box-shadow .2s;
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 4px 12px rgba(0,0,0,.12);
 }
 
-/* Al tocar o seleccionar */
-.panel select:focus {
-  outline: none;
-  background: rgba(55, 85, 125, 0.42);
-  border-color: rgba(125, 185, 255, 0.65);
-  box-shadow:
-    0 0 0 3px rgba(75,158,255,0.13),
-    inset 0 1px 0 rgba(255,255,255,0.18);
+input:hover,
+select:hover {
+  border-color:rgba(130,185,255,.28);
+  background:rgba(35,52,75,.52);
 }
 
-/* Opciones del desplegable */
-.panel select option {
-  background: #111a2c;
-  color: #f2f6ff;
-}
+input:focus,
+select:focus {
+  outline:none;
 
+  border-color:rgba(75,158,255,.65);
 
-/* Liquid Glass para fecha y hora */
-.panel input[type="date"],
-.panel input[type="time"],
-.panel input[type="datetime-local"] {
-  color-scheme: dark;
-  background: rgba(35, 55, 85, 0.30);
-  color: #f2f6ff;
-  border: 1px solid rgba(180, 210, 255, 0.24);
-  border-radius: 12px;
-  padding: 11px 13px;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.13),
-    0 4px 14px rgba(0,0,0,0.12);
-  transition: background .2s, border-color .2s,
-              box-shadow .2s;
-}
-
-/* Efecto al seleccionar */
-.panel input[type="date"]:focus,
-.panel input[type="time"]:focus,
-.panel input[type="datetime-local"]:focus {
-  outline: none;
-  background: rgba(55, 85, 125, 0.42);
-  border-color: rgba(125, 185, 255, 0.65);
-  box-shadow:
-    0 0 0 3px rgba(75,158,255,0.13),
-    inset 0 1px 0 rgba(255,255,255,0.18);
-}
-
-/* Icono del calendario y reloj */
-.panel input[type="date"]::-webkit-calendar-picker-indicator,
-.panel input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-  opacity: .85;
-  cursor: pointer;
-}
-
-/* Texto interior */
-.panel input[type="date"]::-webkit-datetime-edit,
-.panel input[type="time"]::-webkit-datetime-edit,
-.panel input[type="datetime-local"]::-webkit-datetime-edit {
-  color: #f2f6ff;
-}
-
-/* EVITAR QUE LAS TARJETAS SE SOLAPEN CON LAS SUGERENCIAS */
-
-glass-surface.panel {
-  position: relative;
-  overflow: visible;
-}
-
-glass-surface.panel:first-child {
-  z-index: 20;
-}
-
-glass-surface.panel:nth-child(2) {
-  z-index: 1;
-}
-
-/* ASTRODIAMOND — INPUT LUGAR DE NACIMIENTO */
-#place {
-  width: 100%;
-  min-height: 44px;
-  box-sizing: border-box;
-
-  padding: 11px 14px;
-
-  color: #ffffff;
-  font-family: "Product Sans", sans-serif;
-  font-size: 15px;
-
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(180, 210, 255, 0.22);
-  border-radius: 12px;
-
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background:rgba(30,47,70,.62);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 3px 12px rgba(0, 0, 0, 0.12);
-
-  outline: none;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 0 0 3px rgba(75,158,255,.12),
+    0 0 18px rgba(75,158,255,.10);
 }
 
-/* Texto del placeholder */
-#place::placeholder {
-  color: rgba(220, 230, 245, 0.48);
+input::placeholder {
+  color:rgba(180,195,215,.48);
 }
 
-/* Al tocar o escribir */
-#place:focus {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(110, 175, 255, 0.65);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 0 3px rgba(75, 158, 255, 0.12),
-    0 4px 16px rgba(0, 0, 0, 0.16);
+input[type="date"],
+input[type="time"],
+input[type="number"] {
+  color-scheme:dark;
 }
+
+select {
+  appearance:none;
+  -webkit-appearance:none;
+
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239db5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  background-size:15px;
+
+  padding-right:38px;
+}
+
+select option {
+  background:#172235;
+  color:#e8eef8;
+}
+
+
 
 .suggestions {
-  z-index: 1000;
+  display:none;
+
+  position:relative;
+
+  background:rgba(20,34,52,.72);
+
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+
+  overflow:hidden;
+  margin-top:5px;
+
+  backdrop-filter:blur(24px) saturate(150%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.07);
 }
 
-.logo-header {
-  position: relative;
-  isolation: isolate;
-  display: flow-root;
-  width: 100%;
-  padding: 20px 0 10px;
-  margin-top: -20px;
+.suggestion {
+  display:block;
+  width:100%;
+
+  text-align:left;
+  
+  cursor:pointer;
+  color:var(--text);
+  font-family:'Product Sans',sans-serif;
+  font-size:14px;
+
+  border:0;
+  border-radius:0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+
+  background:transparent;
+
+  padding:12px;
+
+  font-weight:normal;
+  min-height:auto;
+
+  box-shadow:none;
+
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
 
-.logo-header::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  height: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 100%;
-  pointer-events: none;
-
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgba(0,0,0,.8) 45%,
-    rgba(0,0,0,.35) 75%,
-    transparent 100%
-  );
-
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgba(0,0,0,.8) 45%,
-    rgba(0,0,0,.35) 75%,
-    transparent 100%
-  );
+.suggestion:last-child {
+  border-bottom:0;
 }
 
-.header-logo {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 50%;
-  max-width: 50%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto;
+.suggestion:hover {
+  background:rgba(75,158,255,.13);
 }
 
-.period > glass-button#refresh {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: max-content;
-  max-width: none;
-  padding: 0 18px;
-  border-radius: 12px;
-  white-space: nowrap;
+.suggestion:active {
+  transform:none;
 }
 
-/* =====================================================
-   ASTRODIAMOND — OVERSCROLL ELÁSTICO GLOBAL
-===================================================== */
+.status {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-top:13px;
+  white-space:pre-wrap;
+}
+
+.status.error {
+  color:#ff7777;
+}
+
+.status.success {
+  color:#54dfa5;
+}
+
+.status.warning {
+  color:#ffcb70;
+}
+
+.status.info {
+  color: #2196f3;
+}
+
+.chart-scroll {
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  width:100%;
+
+  border-radius:12px;
+
+  touch-action:pan-x pan-y;
+
+  overscroll-behavior:auto;
+
+  -webkit-overflow-scrolling:touch;
+}
+
+#chart {
+  display:block;
+
+  width:100%;
+  min-width:650px;
+  height:auto;
+
+  transform-origin:center center;
+}
+
+/* =========================================
+   FADE IN / FADE OUT DE LÍNEAS PLANETARIAS
+========================================= */
+
+#chart path[data-planet] {
+  opacity:0;
+  transition:opacity 400ms ease;
+}
+
+#chart path[data-planet].visible {
+  opacity:1;
+}
+
+.legend {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:10px;
+  margin-top:15px;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  font-size:12px;
+  color:var(--muted);
+
+  cursor:pointer;
+  user-select:none;
+
+  padding:8px 10px;
+
+  border-radius:11px;
+
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.025);
+
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+
+  transition:
+    background .2s,
+    opacity .2s,
+    border-color .2s,
+    transform .2s;
+}
+
+.legend-item:hover {
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.12);
+}
+
+.legend-item:active {
+  transform:scale(.97);
+}
+
+.legend-item.active {
+  background:rgba(75,158,255,.13);
+  border-color:rgba(75,158,255,.30);
+  color:var(--text);
+}
+
+.legend-color {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.events {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  max-height:350px;
+  overflow-y:auto;
+}
+
+.event {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+
+  background:rgba(25,39,59,.38);
+
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:11px;
+
+  padding:11px;
+
+  font-size:12px;
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.event-name {
+  font-weight:bold;
+}
+
+.event-date {
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:13px;
+}
+
+/* =========================================
+   POSICIONES PLANETARIAS DEL MES
+========================================= */
+
+.monthly-controls {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.monthly-planet {
+  background:rgba(23,37,57,.38);
+
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:13px;
+
+  padding:13px;
+  margin-bottom:10px;
+
+  backdrop-filter:blur(16px) saturate(130%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05),
+    0 5px 15px rgba(0,0,0,.08);
+}
+
+.monthly-planet-title {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.monthly-planet-symbol {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+}
+
+.monthly-planet-symbol svg {
+  display:block;
+  width:24px;
+  height:24px;
+}
+
+.monthly-positions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.monthly-positions > glass-button {
+  flex:1 1 120px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  text-align:center;
+}
+
+.monthly-position-house {
+  font-weight:bold;
+}
+
+.monthly-position-date {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.monthly-empty {
+  color:var(--muted);
+  font-size:13px;
+  padding:12px 0;
+}
+
+@media(max-width:600px) {
+  body {
+    padding:12px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+}
+
+h1 {
+    text-align:center;
+}
+
+/* =========================================
+   ELASTIC OVERSCROLL
+========================================= */
 
 html,
 body {
-  overscroll-behavior: none;
+  overscroll-behavior:none;
 }
 
-.results-scroll,
-.chart-wrap {
-  overscroll-behavior: auto;
-  touch-action: pan-x pan-y;
+main {
+  will-change:transform;
 }
 
-/* Preparar las zonas que recibirán el estiramiento */
-main,
-#results,
-#chart > svg {
-  will-change: transform;
+.chart-scroll {
+  overscroll-behavior:auto;
+  touch-action:pan-x pan-y;
 }
 
+#chart {
+  will-change:transform;
+}
+
+@media(max-width:600px) {
+
+  body {
+    padding:12px;
+  }
+
+  .panel {
+    padding:13px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  h1 {
+    font-size:22px;
+  }
+
+}
+
+/* =========================================
+   ANIMACIÓN DEL PANEL DE LOCALIDADES
+========================================= */
+
+@keyframes suggestionsEnter {
+
+  0% {
+    opacity:0;
+    transform:translateY(-12px) scale(.97);
+    filter:blur(5px);
+  }
+
+  60% {
+    opacity:1;
+    filter:blur(0);
+  }
+
+  100% {
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+
+}
+
+@keyframes suggestionItemEnter {
+
+  0% {
+    opacity:0;
+    transform:translateY(-7px);
+  }
+
+  100% {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.suggestions {
+  transform-origin:top center;
+
+  animation:
+    suggestionsEnter
+    420ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+.suggestion {
+  animation:
+    suggestionItemEnter
+    350ms
+    cubic-bezier(.16,1,.3,1)
+    both;
+}
+
+.suggestion:nth-child(1) {
+  animation-delay:30ms;
+}
+
+.suggestion:nth-child(2) {
+  animation-delay:55ms;
+}
+
+.suggestion:nth-child(3) {
+  animation-delay:80ms;
+}
+
+.suggestion:nth-child(4) {
+  animation-delay:105ms;
+}
+
+.suggestion:nth-child(5) {
+  animation-delay:130ms;
+}
+
+.suggestion:nth-child(6) {
+  animation-delay:155ms;
+}
+
+.suggestion:nth-child(7) {
+  animation-delay:180ms;
+}
+
+.field.full > glass-button {
+  display:block;
+  width:100%;
+}
+
+.monthly-position-content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  text-align:center;
+}
 
 glass-button{
   touch-action: none !important;
@@ -731,28 +652,86 @@ glass-button{
   -webkit-touch-callout: none !important;
   -webkit-tap-highlight-color: transparent !important;
 }
+
+.ad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ad-title {
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
 </style>
+
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js">
+</script>
 
 </head>
 
 <body>
 <main>
     
-<div class="logo-header">
-  <img
-    class="header-logo"
-    src="https://raw.githubusercontent.com/IMAGESARCH/AstroDiamond/refs/heads/main/AstroDiamondLOGO.png"
-    alt="AstroDiamond"
-  >
-</div>
+<!-- Ad -->
+<details open class="ad-container">
 
-<h1>Tránsitos de carta natal</h1>
-<p>Nuestra herramienta permite visualizar los tránsitos de una carta natal en cualquier fecha. A diferencia de <a href="https://grupovenus.com/">Grupo Venus</a> que tiene un límite de tiempo en el plan gratuito, nuestra herramienta permite visualizar en cualquier fecha totalmente gratis.<br>
-Se muestra 7 días de franja de vista previa, el día seleccionado se mostrará como el día central de una semana. Puede ver el número del día y mes en la parte inferior del visualizador de gráficas.<br>
-Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver la interpretación del mismo en Grupo Venus.<br>Cuando un planeta esté retrógrado, la gráfica aparecerá con la parte inferior blanca.<br><br>Más información en <a href="https://grupovenus.com/ayudagraf.htm">ayuda</a>.
-<br><br><font color="blue">Si conoce la hora de nacimiento, puede consultar sus casas astrológicas <a href="https://oracleweb-gvtransithome.netlify.app/">aquí</a>.</font>
-<br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
-<br><br>Un proyecto de <a href="https://oracleweb.netlify.app/">Oracle Web</a>.</p>
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : '0f1acfbb94c2cb54f79a264f936ef6e7',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/0f1acfbb94c2cb54f79a264f936ef6e7"></script>
+    </div>
+
+</details>
+<!-- /Ad -->
+
+<h1>Planetas por casas astrológicas</h1>
+
+<div class="description">
+  Evolución de los planetas por las doce casas en la carta natal.
+  Las barras muestran la casa ocupada durante el año y los cambios
+  de posición, incluidas las retrogradaciones.
+  <br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
+  <br><br>
+  Powered by <a href="https://oracleweb-gvtransit.netlify.app">AstroDiamond</a> (un proyecto de <a href="https://oracleweb.netlify.app">Oracle Web</a>).
+</div>
 
 <glass-surface
   class="panel"
@@ -763,43 +742,70 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
   bezel="12"
   dispersion="0.12"
   specular="0.7"
-  tint="rgba(30, 65, 100, 0.12)"
+  tint="rgba(30,65,100,0.12)"
   interactive
-  style="display:block; padding:18px; margin:16px 0;"
+  style="display:block;padding:18px;margin:16px 0;"
 >
+
 <h2>Datos de nacimiento</h2>
 
-<div class="grid">
-  <div>
-    <label>Fecha de nacimiento</label>
-    <input type="date" id="birthDate" value=""
-    placeholder="">
+<div class="form-grid">
+
+  <div class="field">
+    <label for="birthDate">Fecha de nacimiento</label>
+    <input type="date" id="birthDate" value="">
   </div>
 
-  <div>
-    <label>Hora de nacimiento</label>
-    <input type="time" id="birthTime" value="12:00">
+  <div class="field">
+    <label for="birthTime">Hora de nacimiento</label>
+    <input type="time" id="birthTime" value="">
   </div>
 
-  <div class="place-wrap">
-    <label>Lugar de nacimiento</label>
-    <input id="place" value=""
-           placeholder="Ciudad, país" autocomplete="off">
-    <div id="suggestions" class="suggestions" hidden></div>
+  <div class="field full">
+    <label for="place">Localidad natal</label>
+    <input
+      type="text"
+      id="place"
+      placeholder="Escribe una localidad..."
+      autocomplete="off"
+    >
+    <div id="suggestions" class="suggestions"></div>
+    <div id="selectedPlace" class="note">
+      Debe seleccionar una localidad de las sugerencias. <font color="red">Si no conoce la hora de nacimiento, esta herramienta no servirá, ya que 5 minutos de diferencia puede alterar el resultado.</font>
+    </div>
   </div>
-</div>
 
-<p id="placeInfo">Al escribir la localidad, debe seleccionar la localidad que aparecen en las sugerencias.<br>Si no conoce la hora de nacimiento, déjelo por defecto, lo que equivale a menos precisión en algunos tránsitos.</p>
+  <div class="field">
+    <label for="houseSystem">Sistema de casas</label>
+    <select id="houseSystem">
+      <option value="P">Placidus</option>
+      <option value="W">Casas iguales por signo (Whole Sign)</option>
+    </select>
+  </div>
 
-<div class="actions">
+  <div class="field">
+    <label for="year">Año de consulta</label>
+    <input
+      type="number"
+      id="year"
+      min="1800"
+      max="2500"
+      step="1"
+    >
+  </div>
+
+  <div class="field full">
 <glass-button id="calculate">
-  <span class="glass-button-label">Calcular tránsitos</span>
+  <span>Calcular casas</span>
 </glass-button>
+  </div>
+
 </div>
 
 <div id="status" class="status">
-  <font color="grey">Esperando datos de nacimiento.</font>
+  Introduce tus datos y selecciona una localidad.
 </div>
+
 </glass-surface>
 
 <glass-surface
@@ -811,97 +817,36 @@ Si pulsa sobre el nombre de un aspecto situado en la parte izquierda, podrá ver
   bezel="12"
   dispersion="0.12"
   specular="0.7"
-  tint="rgba(30, 65, 100, 0.12)"
+  tint="rgba(30,65,100,0.12)"
   interactive
-  style="display:block; padding:18px; margin:16px 0;"
+  style="display:block;padding:18px;margin:16px 0;"
 >
-<h2>GRÁFICA DE TRÁNSITOS</h2>
-<h5>Periodo 3 días antes y 3 días después de la fecha a mostrar.</h5>
 
-<div class="period">
-<!-- Retroceder una semana -->
-<glass-button id="previous" title="Retroceder una semana">
-  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-left.png" hight="20" width="auto">
-</glass-button>
+<h2>Tránsitos por casas</h2>
 
-<!-- Retroceder un día -->
-<glass-button id="previousDay" title="Retroceder un día">
-  <img src="https://img.icons8.com/ios-filled//ffffff/10000/back.png" hight="20" width="auto">
-</glass-button>
-
-<!-- Selector de fecha -->
-<div>
-  <label>Fecha a mostrar</label>
-  <input type="date" id="startDate">
+<div id="chartInfo" class="note">
+  Esperamdo datos de nacimiento.
 </div>
 
-<!-- Avanzar un día -->
-
-<glass-button id="nextDay" title="Avanzar un día">
-  <img
-    src="https://img.icons8.com/ios-filled/ffffff/10000/forward--v1.png" height="20" width="auto">
-</glass-button>
-
-
-<!-- Avanzar una semana -->
-<glass-button id="next" title="Avanzar una semana">
-  <img src="https://img.icons8.com/ios-filled/ffffff/10000/double-right.png" hight="20" width="auto">
-</glass-button>
-
-<!-- Ir al día actual -->
-<glass-button id="today" title="Ir al día actual">
-  <img src="https://img.icons8.com/ios-glyphs/ffffff/10000/final-state.png" hight="20" width="auto">
-</glass-button>
-
-  <div>
-    <label>Orbe máximo</label>
-    <select id="orb">
-      <option value="1" selected>1°</option>
-    </select>
-  </div>
-  
-  <div class="frequency-control">
-  <label for="step">Frecuencia de actualización</label>
-  <select id="step">
-    <option value="1">Cada hora</option>
-    <option value="12" selected>Cada 12 horas</option>
-  </select>
+<div class="chart-scroll">
+  <svg id="chart"
+       viewBox="0 0 1000 530"
+       xmlns="http://www.w3.org/2000/svg">
+  </svg>
 </div>
 
-<div class="smoothing-control">
-  <label>Suavizado de gráfica</label>
+<div id="legend" class="legend"></div>
 
-  <glass-switch
-    id="graphSmoothing"
-    checked
-    aria-label="Activar suavizado de gráfica">
-  </glass-switch>
-</div>
+<div class="note">
+  Cada línea representa la trayectoria de un planeta por las casas natales. Una línea discontinua indica movimiento retrógrado. Si pulsa en la leyenda de los colores asociados al nombre de un planeta, podrá visualizar solo dicho planeta en la gráfica. Vuelva a pulsar el mismo planeta seleccionado de la leyenda para volver a mostrar todos los planetas en la gráfica.</div>
 
-<glass-button id="refresh">
-  <span class="glass-button-label">Actualizar</span>
-</glass-button>
-
-</div>
-
-<div class="legend">
-  <span class="gold">Gráfica</span>
-  &nbsp; · &nbsp;
-  Periodo de 7 días 
-</div>
-
-<div id="chart" class="chart-wrap">
-  <div class="empty">Esperando datos de nacimiento.</div>
-</div>
-
-<p class="legend">
-  Este gráfico solo muestra tránsitos por aspecto.
-<br><br>
-Los astros están ordenados en la gráfica por duración. Los tránsitos menos importantes suelen ser las lunaciones ya que duran unas horas. Los astros más importantes son desde Saturno a Plutón, ya que la duración de tránsito suele ser mayor, éstos influyen profundamente en el nativo. Los tránsitos de media duración; Sol, y desde Mercurio a Júpiter también se toman en cuenta. Si desea ver todas las lunaciones es recomendable seleccionar la opción de frecuencia de actualización cada hora, lo que hará tardar más en cargar los datos y la suavidad de la gráfica disminuirá. La línea roja vertical indica el tiempo actual Hora y Día activando el resplandor de un tránsito en su máxima influencia actual si así fuera, para una finalidad orientativa. La línea azul vertical es fija y apunta a las 12 del medio día fuera del día actual, éste no activa el resplandor de cúspide porque no está relacionado con una energía actual.
-</p>
 </glass-surface>
 
-<glass-surface
+<!-- =========================================
+     POSICIONES PLANETARIAS DEL MES
+========================================= -->
+
+<glass-surface id="monthlyPositions"
   class="panel"
   radius="15"
   material="regular"
@@ -910,54 +855,102 @@ Los astros están ordenados en la gráfica por duración. Los tránsitos menos i
   bezel="12"
   dispersion="0.12"
   specular="0.7"
-  tint="rgba(30, 65, 100, 0.12)"
+  tint="rgba(30,65,100,0.12)"
   interactive
-  style="display:block; padding:18px; margin:16px 0;"
->
-  <h2>Aspectos encontrados</h2>
+  style="display:block;padding:18px;margin:16px 0;">
 
-  <div class="results-scroll">
-    <div id="results" class="empty">
-      Esperando datos de nacimiento.
+  <h2>Posiciones planetarias del mes</h2>
+
+  <div class="monthly-controls">
+
+    <div class="field">
+      <label for="monthSelect">Mes de consulta</label>
+
+      <select id="monthSelect">
+        <option value="0">Enero</option>
+        <option value="1">Febrero</option>
+        <option value="2">Marzo</option>
+        <option value="3">Abril</option>
+        <option value="4">Mayo</option>
+        <option value="5">Junio</option>
+        <option value="6">Julio</option>
+        <option value="7">Agosto</option>
+        <option value="8">Septiembre</option>
+        <option value="9">Octubre</option>
+        <option value="10">Noviembre</option>
+        <option value="11">Diciembre</option>
+      </select>
     </div>
+
   </div>
+
+  <div id="monthlyStatus" class="status info">
+    Calcula primero los tránsitos anuales para consultar las posiciones.
+  </div>
+
+  <div id="monthlyResults"></div>
+
+  <div class="note">
+    Selecciona una posición planetaria para abrir su interpretación
+    correspondiente en Grupo Venus. Las fechas se estiman mediante
+    las muestras diarias de la gráfica anual.
+  </div>
+
+</glass-surface>
+
+<glass-surface
+  class="panel"
+  radius="15"
+  material="regular"
+  appearance="dark"
+  refraction="24"
+  bezel="12"
+  dispersion="0.12"
+  specular="0.7"
+  tint="rgba(30,65,100,0.12)"
+  interactive
+  style="display:block;padding:18px;margin:16px 0;"
+>
+
+<h2>Cambios de casa encontrados</h2>
+
+<div id="events" class="events">
+  <div class="note">Todavía no hay resultados.</div>
+</div>
+
 </glass-surface>
 
 </main>
 
 <script>
-/* =====================================================
-   CONFIGURACIÓN
-===================================================== */
+"use strict";
 
-const API = "https://swiss-ephemeris-engine.onrender.com";
+/* =========================================
+   CONFIGURACIÓN
+========================================= */
+
+const API =
+  "https://swiss-ephemeris-engine.onrender.com";
+
+const GEOCODING =
+  "https://geocoding-api.open-meteo.com/v1/search";
 
 const PLANETS = [
-  "Moon","Sun","Mercury","Venus","Mars",
-  "Jupiter","Saturn","Uranus","Neptune","Pluto"
+  "Moon",
+  "Sun",
+  "Mercury",
+  "Venus",
+  "Mars",
+  "Jupiter",
+  "Saturn",
+  "Uranus",
+  "Neptune",
+  "Pluto"
 ];
 
-/* Aspectos: nombre y ángulo exacto */
-const ASPECTS = [
-  { name:"Conjunción", angle:0 },
-  { name:"Sextil", angle:60 },
-  { name:"Cuadratura", angle:90 },
-  { name:"Trígono", angle:120 },
-  { name:"Oposición", angle:180 }
-];
-
-const ASPECT_COLORS = {
-  "Conjunción":"#ffff00",
-  "Oposición":"#ff7f00",
-  "Cuadratura":"#ff0000",
-  "Sextil":"#00ff00",
-  "Trígono":"#00ff00"
-};
-
-/* El Nodo Norte es natal, no transitante. */
-const NAMES = {
-  Sun:"Sol",
+const PLANET_NAMES = {
   Moon:"Luna",
+  Sun:"Sol",
   Mercury:"Mercurio",
   Venus:"Venus",
   Mars:"Marte",
@@ -965,51 +958,27 @@ const NAMES = {
   Saturn:"Saturno",
   Uranus:"Urano",
   Neptune:"Neptuno",
-  Pluto:"Plutón",
-  ASC:"Ascendente",
-  MC:"Medio Cielo",
-  NorthNode:"Nodo Norte"
+  Pluto:"Plutón"
 };
 
-/* Archivos SVG de Wikimedia Commons */
-const PLANET_SYMBOLS = {
-  Sun:"https://commons.wikimedia.org/wiki/Special:FilePath/Sun_symbol_(fixed_width).svg",
-  Moon:"https://commons.wikimedia.org/wiki/Special:FilePath/Moon_symbol_crescent.svg",
-  Mercury:"https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_symbol.svg",
-  Venus:"https://commons.wikimedia.org/wiki/Special:FilePath/Venus_symbol.svg",
-  Mars:"https://commons.wikimedia.org/wiki/Special:FilePath/Male_symbol.svg",
-  Jupiter:"https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_symbol.svg",
-  Saturn:"https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_symbol.svg",
-  Uranus:"https://commons.wikimedia.org/wiki/Special:FilePath/Uranus_monogram.svg",
-  Neptune:"https://commons.wikimedia.org/wiki/Special:FilePath/Neptune_symbol.svg",
-  Pluto:"https://upload.wikimedia.org/wikipedia/commons/1/13/Pluto_symbol_%28southern_Europe%29.svg",
-  NorthNode:"https://commons.wikimedia.org/wiki/Special:FilePath/Ascending_node_(fixed_width).svg"
-};
-
-const ASPECT_SYMBOLS = {
-  "Conjunción":"https://upload.wikimedia.org/wikipedia/commons/archive/6/64/20240621235311%21Conjunction_symbol.svg",
-  "Sextil":"https://commons.wikimedia.org/wiki/Special:FilePath/Sextile_symbol.svg",
-  "Cuadratura":"https://commons.wikimedia.org/wiki/Special:FilePath/Square_symbol.svg",
-  "Trígono":"https://commons.wikimedia.org/wiki/Special:FilePath/Trine_symbol.svg",
-  "Oposición":"https://upload.wikimedia.org/wikipedia/commons/archive/2/24/20240621234742%21Opposition_symbol.svg",
-};
-
-/* Color según el planeta que está transitando. */
-const PLANET_COLORS = {
+const COLORS = {
   Sun:"#ffff00",
   Moon:"#ffffff",
   Mercury:"#ff7f00",
   Venus:"#00ff00",
   Mars:"#ff0000",
   Jupiter:"#00ffff",
-  Saturn:"#ff0000",
+  Saturn:"#ff5f5f",
   Uranus:"#0000ff",
   Neptune:"#ff00ff",
-  Pluto:"#EF5F00",
-  NorthNode:"#AFAFAF"
+  Pluto:"#EF5F00"
 };
 
-/* Códigos utilizados para construir los enlaces de Grupo Venus. */
+const MONTHS = [
+  "Ene","Feb","Mar","Abr","May","Jun",
+  "Jul","Ago","Sep","Oct","Nov","Dic"
+];
+
 const PLANET_CODES = {
   Sun:"SOL",
   Moon:"LUN",
@@ -1020,1879 +989,1579 @@ const PLANET_CODES = {
   Saturn:"SAT",
   Uranus:"URA",
   Neptune:"NEP",
-  Pluto:"PLU",
-  ASC:"ASC",
-  MC:"MC",
-  NorthNode:"NOT"
+  Pluto:"PLU"
 };
 
-const ASPECT_CODES = {
-  "Conjunción":"CJC",
-  "Sextil":"SEX",
-  "Cuadratura":"CUA",
-  "Trígono":"TRI",
-  "Oposición":"OPO"
+const PLANET_SYMBOLS = {
+  Sun:"https://commons.wikimedia.org/wiki/Special:FilePath/Sun_symbol_(fixed_width).svg",
+  Moon:"https://commons.wikimedia.org/wiki/Special:FilePath/Moon_symbol_crescent.svg",
+  Mercury:"https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_symbol.svg",
+  Venus:"https://commons.wikimedia.org/wiki/Special:FilePath/Venus_symbol.svg",
+  Mars:"https://commons.wikimedia.org/wiki/Special:FilePath/Male_symbol.svg",
+  Jupiter:"https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_symbol.svg",
+  Saturn:"https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_symbol.svg",
+  Uranus:"https://commons.wikimedia.org/wiki/Special:FilePath/Uranus_monogram.svg",
+  Neptune:"https://commons.wikimedia.org/wiki/Special:FilePath/Neptune_symbol.svg",
+  Pluto:"https://upload.wikimedia.org/wikipedia/commons/1/13/Pluto_symbol_%28southern_Europe%29.svg"
 };
-
-/* =====================================================
-   FILTROS SVG DINÁMICOS PARA LOS COLORES
-===================================================== */
-
-function createSVGColorFilter(id,color) {
-  const hex=color.replace("#","");
-
-  const r=parseInt(hex.substring(0,2),16)/255;
-  const g=parseInt(hex.substring(2,4),16)/255;
-  const b=parseInt(hex.substring(4,6),16)/255;
-
-  return `
-    <filter id="${id}" color-interpolation-filters="sRGB">
-      <feColorMatrix
-        type="matrix"
-        values="
-          0 0 0 ${r} 0
-          0 0 0 ${g} 0
-          0 0 0 ${b} 0
-          0 0 0 1 0
-        "
-      />
-    </filter>
-  `;
-}
-
-function groupVenusURL(transitName,aspect,natalName) {
-  const code =
-    PLANET_CODES[transitName] +
-    ASPECT_CODES[aspect] +
-    PLANET_CODES[natalName];
-
-  return "https://grupovenus.com/sacainter.asp?tabla=tratsp&cla="+
-    code+"&ORB=0";
-}
-
-const VISUAL_MAX_ORB = 1;
-
-let locationData = null;
-let natal = [];
-let samples = [];
-let calculating = false;
-
-/* =====================================================
-   FUNCIONES GENERALES
-===================================================== */
 
 const $ = id => document.getElementById(id);
 
+/* =========================================
+   SÍMBOLOS SVG PLANETARIOS Y COLORES
+========================================= */
 
-function setStatus(message,type="info") {
-  const status=$("status");
+function svgPlanetSymbol(name,size=24) {
 
-  status.textContent=message;
-  status.className="status "+type;
-}
-
-function dateUTC(value) {
-  const [y,m,d] = value.split("-").map(Number);
-  return new Date(Date.UTC(y,m-1,d));
-}
-
-function dateString(date) {
-  return date.toISOString().slice(0,10);
-}
-
-function shiftDate(value,days) {
-  const d = dateUTC(value);
-  d.setUTCDate(d.getUTCDate()+days);
-  return dateString(d);
-}
-
-function normalize(angle) {
-  return ((angle%360)+360)%360;
-}
-
-function difference(a,b) {
-  const d = Math.abs(normalize(a)-normalize(b));
-  return Math.min(d,360-d);
-}
-
-async function requestJSON(url) {
-  const response = await fetch(url);
-
-  if(!response.ok) {
-    throw new Error("Error de API: HTTP "+response.status);
-  }
-
-  return response.json();
-}
-
-/* =====================================================
-   GEOCODIFICACIÓN
-===================================================== */
-
-async function searchLocation(query) {
-  const url =
-    "https://geocoding-api.open-meteo.com/v1/search?name="+
-    encodeURIComponent(query)+
-    "&count=7&language=es&format=json";
-
-  const data = await requestJSON(url);
-
-  return (data.results || []).map(place=>({
-    name:[place.name,place.admin1,place.country]
-      .filter(Boolean).join(", "),
-    latitude:place.latitude,
-    longitude:place.longitude,
-    timezone:place.timezone
-  }));
-}
-
-
-let searchTimer;
-let searchRequestId = 0;
-
-/* DESPLEGABLE FLOTANTE SOBRE TODAS LAS TARJETAS */
-
-const suggestionsBox = $("suggestions");
-
-// Sacamos el menú de glass-surface.
-document.body.appendChild(suggestionsBox);
-
-function positionSuggestions() {
-  const rect = $("place").getBoundingClientRect();
-
-  suggestionsBox.style.top = (rect.bottom + 9) + "px";
-  suggestionsBox.style.left = rect.left + "px";
-  suggestionsBox.style.width = rect.width + "px";
-}
-
-function openSuggestions() {
-  positionSuggestions();
-  suggestionsBox.hidden = false;
-
-  requestAnimationFrame(() => {
-    suggestionsBox.classList.add("is-open");
-  });
-}
-
-
-function closeSuggestions() {
-  suggestionsBox.classList.remove("is-open");
-
-  setTimeout(() => {
-    if (!suggestionsBox.classList.contains("is-open")) {
-      suggestionsBox.hidden = true;
-      suggestionsBox.innerHTML = "";
-    }
-  }, 400);
-}
-
-
-window.addEventListener("scroll", () => {
-  if (!suggestionsBox.hidden) {
-    positionSuggestions();
-  }
-}, true);
-
-window.addEventListener("resize", () => {
-  if (!suggestionsBox.hidden) {
-    positionSuggestions();
-  }
-});
-
-/* BUSCADOR DE LOCALIDADES LIQUID GLASS */
-
-$("place").addEventListener("input", () => {
-  clearTimeout(searchTimer);
-
-  const requestId = ++searchRequestId;
-  locationData = null;
-
-  const query = $("place").value.trim();
-  const box = $("suggestions");
-
-  if (query.length < 3) {
-  closeSuggestions();
-  return;
-}
-
-  searchTimer = setTimeout(async () => {
-    try {
-      const places = await searchLocation(query);
-
-      // Evitar mostrar resultados de búsquedas anteriores.
-      if (requestId !== searchRequestId) return;
-
-      box.innerHTML = "";
-
-      places.forEach(place => {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.textContent = place.name;
-        button.setAttribute("role", "option");
-
-        button.onclick = () => {
-          locationData = place;
-
-          $("place").value = place.name;
-
-          $("placeInfo").textContent =
-            "Latitud: " + place.latitude +
-            " · Longitud: " + place.longitude +
-            " · Zona: " + place.timezone;
-
-          closeSuggestions();
-        };
-
-        box.appendChild(button);
-      });
-
-      if (places.length > 0) {
-  positionSuggestions();
-  openSuggestions();
-} else {
-  closeSuggestions();
-}
-
-    } catch (error) {
-      if (requestId !== searchRequestId) return;
-
-      closeSuggestions();
-
-      $("placeInfo").textContent =
-        "No se pudo consultar la localidad.";
-    }
-
-  }, 400);
-});
-
-/* Cerrar sugerencias con Escape — Liquid Glass */
-$("place").addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeSuggestions();
-    $("place").blur();
-  }
-});
-
-/* Cerrar al tocar fuera — Liquid Glass */
-document.addEventListener("click", event => {
-  if (
-    !event.target.closest(".place-wrap") &&
-    !suggestionsBox.contains(event.target)
-  ) {
-    closeSuggestions();
-  }
-});
-
-/* =====================================================
-   CONVERSIÓN DE HORA LOCAL A UTC
-===================================================== */
-
-function localToUTC(date,time,timezone) {
-  const wanted=date+"T"+time+":00";
-  const wantedUTC=new Date(wanted+"Z");
-
-  let candidate=wantedUTC;
-
-  const formatter=new Intl.DateTimeFormat("en-GB",{
-    timeZone:timezone,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hourCycle:"h23"
-  });
-
-  for(let i=0;i<4;i++) {
-    const parts=Object.fromEntries(
-      formatter.formatToParts(candidate)
-        .map(part=>[part.type,part.value])
-    );
-
-    const localShown=
-      parts.year+"-"+parts.month+"-"+parts.day+
-      "T"+parts.hour+":"+parts.minute+":00";
-
-    const shownUTC=new Date(localShown+"Z");
-
-    candidate=new Date(
-      candidate.getTime()+(wantedUTC-shownUTC)
-    );
-  }
-
-  return candidate.toISOString();
-}
-
-/* =====================================================
-   LECTURA DE RESPUESTAS PLANETARIAS
-===================================================== */
-
-function planetMap(json) {
-  const source=
-    json.planets ||
-    json.data?.planets ||
-    json.positions ||
-    json.data?.positions ||
-    json;
-
-  const result={};
-
-  if(Array.isArray(source)) {
-    source.forEach(p=>{
-      const key=p.name || p.planet || p.body;
-      if(key) result[key]=p;
-    });
-  } else if(source && typeof source==="object") {
-    Object.entries(source).forEach(([key,value])=>{
-      if(value && typeof value==="object") {
-        result[key]=value;
-      }
-    });
-  }
-
-  return result;
-}
-
-function readPlanet(map,name) {
-  const aliases={
-    Sun:["Sun","sun","Sol"],
-    Moon:["Moon","moon","Luna"],
-    Mercury:["Mercury","mercury"],
-    Venus:["Venus","venus"],
-    Mars:["Mars","mars"],
-    Jupiter:["Jupiter","jupiter"],
-    Saturn:["Saturn","saturn"],
-    Uranus:["Uranus","uranus"],
-    Neptune:["Neptune","neptune"],
-    Pluto:["Pluto","pluto"],
-
-NorthNode:[
-  "NorthNode","north_node","northNode",
-  "North Node","TrueNode","True Node",
-  "Node","node","NNode","Nod",
-  "mean_node","MeanNode","Mean Node",
-  "Rahu","rahu","RAHU",
-  "TrueNorthNode","true_north_node"
-]
-  };
-
-  const p=(aliases[name] || [name])
-    .map(key=>map[key])
-    .find(Boolean);
-
-  if(!p) return null;
-
-  const longitude=Number(
-    p.longitude ?? p.lon ?? p.ecliptic_longitude
-  );
-
-  const speed=Number(
-    p.speed_longitude ??
-    p.longitude_speed ??
-    p.speed ??
-    0
-  );
-
-  if(!Number.isFinite(longitude)) return null;
-
-  return {
-    longitude:normalize(longitude),
-    speed,
-    retrograde:
-      p.is_retrograde ??
-      p.retrograde ??
-      speed<0
-  };
-}
-
-/* =====================================================
-   CÁLCULO DE CARTA NATAL
-===================================================== */
-
-async function calculateNatal() {
-  if(!locationData) {
-    throw new Error(
-      "Selecciona una localidad en las sugerencias."
-    );
-  }
-
-  const date=$("birthDate").value;
-  const time=$("birthTime").value;
-
-if(!date || !time) {
-  setStatus("Faltan datos: completa fecha y hora de nacimiento.","warning");
-  throw new Error("Completa fecha y hora de nacimiento.");
-}
-
-  const utc=localToUTC(
-    date,time,locationData.timezone
-  );
-
-  const planetURL=
-    API+"/v1/planets?datetime="+
-    encodeURIComponent(utc)+"&tropical=true";
-
-  const housesURL=
-    API+"/v1/houses?datetime="+
-    encodeURIComponent(utc)+
-    "&lat="+locationData.latitude+
-    "&lon="+locationData.longitude+
-    "&hsys=P&tropical=true";
-
-  const [planetJSON,houseJSON]=await Promise.all([
-    requestJSON(planetURL),
-    requestJSON(housesURL)
-  ]);
-
-  const map=planetMap(planetJSON);
-  const result=[];
-
-  PLANETS.forEach(name=>{
-    const p=readPlanet(map,name);
-    if(p) result.push({name,...p});
-  });
-
-  /* Nodo Norte: se añade solamente a la carta natal. */
-  const northNode=readPlanet(map,"NorthNode");
-
-  if(northNode) {
-    result.push({
-      name:"NorthNode",
-      ...northNode
-    });
-  }
-
-  const houses=
-    houseJSON.houses ||
-    houseJSON.data?.houses ||
-    houseJSON.data ||
-    houseJSON;
-
-  const asc=Number(
-    houses.ascendant ??
-    houses.ASC ??
-    houses.asc
-  );
-
-  const mc=Number(
-    houses.mc ??
-    houses.MC ??
-    houses.midheaven
-  );
-
-  if(Number.isFinite(asc)) {
-    result.push({
-      name:"ASC",
-      longitude:normalize(asc),
-      speed:0
-    });
-  }
-
-  if(Number.isFinite(mc)) {
-    result.push({
-      name:"MC",
-      longitude:normalize(mc),
-      speed:0
-    });
-  }
-
-  if(!result.length) {
-    throw new Error(
-      "No se reconocieron las posiciones de la API."
-    );
-  }
-
-  return result;
-}
-
-/* =====================================================
-   POSICIONES DE TRÁNSITO
-===================================================== */
-
-async function calculateTransit(datetime) {
-  const url=
-    API+"/v1/planets?datetime="+
-    encodeURIComponent(datetime)+"&tropical=true";
-
-  const json=await requestJSON(url);
-  const map=planetMap(json);
-  const result={};
-
-  /* Solo los planetas definidos en PLANETS transitan. */
-  PLANETS.forEach(name=>{
-    const p=readPlanet(map,name);
-    if(p) result[name]=p;
-  });
-
-  if(!Object.keys(result).length) {
-    throw new Error("Respuesta planetaria no reconocida.");
-  }
-
-  return result;
-}
-
-/* =====================================================
-   CÁLCULO INDEPENDIENTE DE CADA ASPECTO
-===================================================== */
-
-function aspectOrb(transit,natalPosition,aspect) {
-  const separation=difference(
-    transit.longitude,
-    natalPosition.longitude
-  );
-
-  return Math.abs(separation-aspect.angle);
-}
-
-function buildRows(data,maxOrb) {
-  const rows=[];
-
-  PLANETS.forEach(transitName=>{
-    natal.forEach(natalPosition=>{
-      ASPECTS.forEach(aspect=>{
-        const points=data.map((sample,index)=>{
-          const transit=sample.planets[transitName];
-
-          if(!transit) {
-            return {
-              index,
-              orb:Infinity,
-              retrograde:false
-            };
-          }
-
-          return {
-            index,
-            orb:aspectOrb(
-              transit,
-              natalPosition,
-              aspect
-            ),
-            retrograde:!!transit.retrograde
-          };
-        });
-
-        const hasVisiblePoint=points.some(
-          point=>point.orb<=maxOrb
-        );
-
-        if(hasVisiblePoint) {
-          rows.push({
-            id:
-              transitName+"|"+
-              aspect.name+"|"+
-              natalPosition.name,
-            transitName,
-            aspect:aspect.name,
-            natalName:natalPosition.name,
-            points
-          });
-        }
-      });
-    });
-  });
-
-  return rows;
-}
-
-/* =====================================================
-   GRÁFICA
-===================================================== */
-
-/* =====================================================
-   SUAVIZADO VISUAL DE CURVAS
-===================================================== */
-
-function buildCurvePath(segment, x, py, style) {
-  const points = segment.map(point => ({
-    x: x(point.index),
-    y: py(point)
-  }));
-
-  let path = `M ${points[0].x} ${points[0].y}`;
-
-  if (style === "exact") {
-    for (let i = 1; i < points.length; i++) {
-      path += ` L ${points[i].x} ${points[i].y}`;
-    }
-
-    return path;
-  }
-
-  const tension = style === "verySmooth" ? 1 : 0;
-
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[Math.max(0, i - 1)];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[Math.min(points.length - 1, i + 2)];
-
-    const factor = tension / 6;
-
-    const c1 = {
-      x: p1.x + (p2.x - p0.x) * factor,
-      y: p1.y + (p2.y - p0.y) * factor
-    };
-
-    const c2 = {
-      x: p2.x - (p3.x - p1.x) * factor,
-      y: p2.y - (p3.y - p1.y) * factor
-    };
-
-    const minY = Math.min(p1.y, p2.y);
-    const maxY = Math.max(p1.y, p2.y);
-
-    c1.y = Math.max(minY, Math.min(maxY, c1.y));
-    c2.y = Math.max(minY, Math.min(maxY, c2.y));
-
-    path += ` C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p2.x} ${p2.y}`;
-  }
-
-  return path;
-}
-
-// RELOJ ONLINE Y ZONA HORARIA DETECTADA POR IP
-let REAL_CLOCK = null;
-
-async function initRealClock() {
-  // 1. Detectar la zona horaria aproximada por IP
-  const geoResponse = await fetch("https://ipapi.co/json/", {
-    cache: "no-store"
-  });
-
-  if (!geoResponse.ok) {
-    throw new Error("No se pudo detectar la zona horaria.");
-  }
-
-  const geoData = await geoResponse.json();
-  const timezone = geoData.timezone;
-
-  if (!timezone) {
-    throw new Error("No se recibió una zona horaria válida.");
-  }
-
-  // 2. Obtener la fecha y hora actuales de esa zona desde Internet
-  const timeResponse = await fetch(
-    `https://worldtime.timezone.io/api/timezone/${encodeURIComponent(timezone)}`,
-    { cache: "no-store" }
-  );
-
-  if (!timeResponse.ok) {
-    throw new Error("No se pudo obtener la hora online.");
-  }
-
-  const timeData = await timeResponse.json();
-  const serverTime = Number(timeData.unixtime) * 1000;
-
-  if (!Number.isFinite(serverTime)) {
-    throw new Error("El servidor no ha devuelto una hora válida.");
-  }
-
-  // Guardar la hora recibida y usar un contador independiente
-  // del reloj del dispositivo para avanzar los segundos.
-  REAL_CLOCK = {
-    timezone,
-    serverTime,
-    performanceStart: performance.now()
-  };
-}
-
-// Devuelve el instante actual según el reloj online sincronizado
-function getRealNow() {
-  if (!REAL_CLOCK) {
-    throw new Error("El reloj online todavía no está sincronizado.");
-  }
-
-  const elapsed = performance.now() - REAL_CLOCK.performanceStart;
-
-  return new Date(REAL_CLOCK.serverTime + elapsed);
-}
-
-// Devuelve las partes de fecha y hora en la zona detectada
-function getRealDateTimeParts() {
-  const now = getRealNow();
-
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: REAL_CLOCK.timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  }).formatToParts(now);
-
-  const result = {};
-
-  for (const part of parts) {
-    if (part.type !== "literal") {
-      result[part.type] = Number(part.value);
-    }
-  }
-
-  return result;
-}
-
-// Fecha de hoy en formato YYYY-MM-DD, según la zona detectada
-function getRealDateString() {
-  // Si el reloj online está disponible, utilizarlo.
-  if (REAL_CLOCK) {
-    const p = getRealDateTimeParts();
-
-    return [
-      p.year,
-      String(p.month).padStart(2, "0"),
-      String(p.day).padStart(2, "0")
-    ].join("-");
-  }
-
-  // Si falla el reloj online, utilizar la fecha del dispositivo.
-  const now = new Date();
-
-  return [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0")
-  ].join("-");
-}
-
-// DETECCIÓN DE VPN, PROXY Y TOR
-let VPN_WARNING_ACTIVE = false;
-
-async function detectVPN() {
-  try {
-    const response = await fetch(
-      "https://iplogs.com/v1/check",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          language: navigator.language
-        }),
-        cache: "no-store"
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("No se pudo comprobar la conexión");
-    }
-
-    const data = await response.json();
-
-    const detected =
-      data.is_vpn ||
-      data.is_proxy ||
-      data.is_tor ||
-      data.is_relay;
-
-    VPN_WARNING_ACTIVE = Boolean(detected);
-
-    return {
-      detected: VPN_WARNING_ACTIVE,
-      vpn: Boolean(data.is_vpn),
-      proxy: Boolean(data.is_proxy),
-      tor: Boolean(data.is_tor),
-      relay: Boolean(data.is_relay)
-    };
-
-  } catch (error) {
-    console.warn("Verificación VPN no disponible:", error);
-
-    VPN_WARNING_ACTIVE = false;
-
-    return {
-      detected: false,
-      unavailable: true
-    };
-  }
-}
-
-function showVPNWarning(statusElement, result) {
-  if (!result.detected) return;
-
-  let message = "POSIBLE VPN DETECTADA";
-
-  if (result.tor) {
-    message = "POSIBLE CONEXIÓN TOR DETECTADA";
-  } else if (result.proxy && !result.vpn) {
-    message = "POSIBLE PROXY DETECTADO";
-  }
-
-  statusElement.textContent = message;
-  statusElement.className = "status error";
-  statusElement.style.fontWeight = "bold";
-}
-
-/* =====================================================
-   DIBUJAR SÍMBOLOS PLANETARIOS Y ASPECTOS SVG
-===================================================== */
-
-function svgSymbol(name,x,y,size,type="planet") {
-
-  /* ASC y MC continúan siendo texto. */
+  /* Ascendente y Medio Cielo como texto. */
   if(name==="ASC") name="As";
   if(name==="MC") name="Mc";
 
   if(name==="As" || name==="Mc") {
     return `
-      <text
-        x="${x}"
-        y="${y+size*0.75}"
-        fill="#AFAFAF"
-        font-size="${size*0.55}"
-        font-weight="600">
-        ${name}
-      </text>
+      <svg
+        width="${size}"
+        height="${size}"
+        viewBox="0 0 40 40"
+        xmlns="http://www.w3.org/2000/svg">
+        <text
+          x="2"
+          y="29"
+          fill="#AFAFAF"
+          font-size="22"
+          font-weight="600">
+          ${name}
+        </text>
+      </svg>
     `;
   }
 
-  const source = type==="aspect"
-    ? ASPECT_SYMBOLS[name]
-    : PLANET_SYMBOLS[name];
+  const source=PLANET_SYMBOLS[name];
 
   if(!source) return "";
 
-  const filterId = type==="aspect"
-    ? "aspect-"+Object.keys(ASPECT_COLORS).indexOf(name)
-    : "planet-"+name;
+  const color=COLORS[name] || "#AFAFAF";
+
+  const hex=color.replace("#","");
+  const r=parseInt(hex.substring(0,2),16)/255;
+  const g=parseInt(hex.substring(2,4),16)/255;
+  const b=parseInt(hex.substring(4,6),16)/255;
 
   return `
-    <image
-      href="${source}"
-      x="${x}"
-      y="${y}"
+    <svg
       width="${size}"
       height="${size}"
-      preserveAspectRatio="xMidYMid meet"
-      filter="url(#${filterId})"
-    />
+      viewBox="0 0 ${size} ${size}"
+      xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="planet-color-${name}"
+                color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="
+              0 0 0 ${r} 0
+              0 0 0 ${g} 0
+              0 0 0 ${b} 0
+              0 0 0 1 0
+            "
+          />
+        </filter>
+      </defs>
+      <image
+        href="${source}"
+        x="0"
+        y="0"
+        width="${size}"
+        height="${size}"
+        preserveAspectRatio="xMidYMid meet"
+        filter="url(#planet-color-${name})"
+      />
+    </svg>
   `;
 }
 
-function renderChart(data,rows,maxOrb) {
-  if(!rows.length) {
-    $("chart").innerHTML=
-      '<div class="empty">No hay aspectos dentro del orbe seleccionado.</div>';
+let selectedLocation = null;
+let searchTimeout = null;
+let lastSearch = 0;
+
+let annualData = null;
+let calculatedYear = null;
+let selectedPlanet = null;
+
+/* =========================================
+   AÑO ACTUAL
+========================================= */
+
+$("year").value = new Date().getFullYear();
+
+$("monthSelect").value =
+  String(new Date().getMonth());
+
+
+/* =========================================
+   BUSCADOR DE LOCALIDADES
+========================================= */
+
+$("place").addEventListener("input", () => {
+
+  clearTimeout(searchTimeout);
+
+  const query = $("place").value.trim();
+
+  selectedLocation = null;
+
+  $("selectedPlace").textContent =
+    "Selecciona una localidad de las sugerencias.";
+
+  if(query.length < 2) {
+    $("suggestions").style.display = "none";
     return;
   }
 
-  const width=1100;
-  const left=175;
-  const right=25;
-  const top=35;
-  const rowHeight=75;
-  const bottom=40;
-
-  const plotWidth=width-left-right;
-
-  // Franja inferior para los biorritmos.
-  const bioHeight=85;
-  const height=top+rows.length*rowHeight+bottom+bioHeight;
-  
-  const x=i=>
-    left+i/(data.length-1)*plotWidth;
-    
-// Indicador temporal: hora actual o referencia de mediodía.
-const selectedDate = $("startDate").value;
-
-// Utilizar el reloj online si está sincronizado.
-// Si no está disponible, utilizar el reloj del dispositivo.
-const realParts = REAL_CLOCK
-  ? getRealDateTimeParts()
-  : {
-      hour: new Date().getHours(),
-      minute: new Date().getMinutes(),
-      second: new Date().getSeconds()
-    };
-
-const todayDate = getRealDateString();
-const isToday = selectedDate === todayDate;
-
-const currentHour = isToday
-  ? realParts.hour + realParts.minute / 60 + realParts.second / 3600
-  : 12;
-
-// El periodo comienza tres días antes.
-const hoursFromStart = 72 + currentHour;
-
-const centerIndex =
-  hoursFromStart / Number($("step").value);
-
-const centerX = x(centerIndex);
-
-  const aspectColors = {
-    "Conjunción":"#F5D32F",
-    "Oposición":"#F28C28",
-    "Cuadratura":"#E53935",
-    "Sextil":"#35A853",
-    "Trígono":"#35A853"
-  };
-
-  const natalColors = {
-    ...PLANET_COLORS,
-    ASC:"#555555",
-    MC:"#555555",
-    NorthNode:"#AFAFAF"
-  };
-
-  let svg=
-    `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">`;
-
-  /* Definiciones de degradados. */
-  svg+=`<defs>`;
-
-/* Filtros de color para los planetas. */
-Object.entries(PLANET_COLORS).forEach(([planet,color])=>{
-  svg+=createSVGColorFilter(
-    "planet-"+planet,
-    color
+  searchTimeout = setTimeout(
+    () => searchPlaces(query),
+    350
   );
 });
 
-/* Filtros de color para los aspectos. */
-Object.entries(aspectColors).forEach(([aspect,color])=>{
-  const index=Object.keys(aspectColors).indexOf(aspect);
 
-  svg+=createSVGColorFilter(
-    "aspect-"+index,
-    color
-  );
-});
+async function searchPlaces(query) {
 
-  rows.forEach((row,index)=>{
-    const color=PLANET_COLORS[row.transitName] || "#d9ad58";
-    const directId="direct"+index;
-    const retroId="retro"+index;
-
-    svg+=`
-      <linearGradient id="${directId}"
-        x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${color}" stop-opacity=".65"/>
-        <stop offset="55%" stop-color="${color}" stop-opacity=".24"/>
-        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-      </linearGradient>
-
-      <linearGradient id="${retroId}"
-        x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${color}" stop-opacity=".7"/>
-        <stop offset="45%" stop-color="${color}" stop-opacity=".45"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity=".88"/>
-      </linearGradient>
-    `;
-  });
-
-/* =====================================================
-   TRANSICIÓN PROGRESIVA DE LA FRANJA BLANCA
-===================================================== */
-
-rows.forEach((row,index)=>{
-
-  const stops = row.points.map(point=>`
-    <stop
-      offset="${point.index/(data.length-1)*100}%"
-      stop-color="#ffffff"
-      stop-opacity="${point.retrograde ? 1 : 0}"
-    />
-  `).join("");
-
-  svg+=`
-    <!-- Intensidad horizontal del estado retrógrado -->
-    <linearGradient
-      id="retroMaskGradient${index}"
-      gradientUnits="userSpaceOnUse"
-      x1="${left}" y1="0"
-      x2="${width-right}" y2="0">
-      ${stops}
-    </linearGradient>
-
-    <!-- Máscara que controla cuánto blanco aparece -->
-    <mask
-      id="retroMask${index}"
-      maskUnits="userSpaceOnUse"
-      x="${left}" y="${top}"
-      width="${plotWidth}" height="${height}"
-      style="mask-type:alpha">
-
-      <rect
-        x="${left}" y="${top}"
-        width="${plotWidth}" height="${height}"
-        fill="url(#retroMaskGradient${index})"/>
-    </mask>
-
-    <!-- Degradado vertical blanco original en su orientación -->
-    <linearGradient
-      id="retroWhite${index}"
-      x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity=".25"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity=".88"/>
-    </linearGradient>
-  `;
-});
-
-  /* Filtro luminoso para las curvas y sus puntos máximos. */
-  svg+=`
-    <filter id="transitGlow"
-            x="-80%" y="-80%"
-            width="260%" height="260%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  `;
-
-  svg+=`</defs>`;
-
-  /* Siete columnas: tres días antes, día central y tres después. */
-  for(let day=0;day<=6;day++) {
-    const xx=left+day/6*plotWidth;
-
-    svg+=`
-      <line x1="${xx}" y1="${top}"
-            x2="${xx}" y2="${height-bottom}"
-            stroke="#263649"
-            stroke-width="1"/>`;
-
-    const sample=data[
-      Math.min(
-        data.length-1,
-        Math.round(day/6*(data.length-1))
-      )
-    ];
-
-    const date=new Date(sample.datetime);
-
-    svg+=`
-      <text x="${xx}" y="${height-bioHeight-12}"
-            text-anchor="middle"
-            fill="${day===3 ? "#F5D32F" : "#9eafc2"}"
-            font-size="${day===3 ? "20" : "12"}"
-            font-weight="${day===3 ? "700" : "400"}">
-        ${String(date.getUTCDate()).padStart(2,"0")}/${String(date.getUTCMonth()+1).padStart(2,"0")}
-      </text>`;
-  }
-
-  rows.forEach((row,rowIndex)=>{
-    const y=top+rowIndex*rowHeight;
-    const base=y+56;
-    const amplitude=70;
-
-    const color=PLANET_COLORS[row.transitName] || "#d9ad58";
-
-    const transitColor =
-      PLANET_COLORS[row.transitName] || "#d9ad58";
-
-    const aspectColor =
-      aspectColors[row.aspect] || "#edf3fb";
-
-    const natalColor =
-      natalColors[row.natalName] || "#edf3fb";
-
-if(rowIndex===0) {
-
-  /* =====================================================
-     BIORRITMOS — Se usa la fecha natal ya existente
-  ===================================================== */
-
-  const birthValue=$("birthDate").value;
-
-  if(birthValue) {
-    const birthUTC=dateUTC(birthValue).getTime();
-
-    const bioCycles=[
-      {
-        name:"Físico",
-        period:23,
-        color:"#ff0000"
-      },
-      {
-        name:"Emocional",
-        period:28,
-        color:"#0000ff"
-      },
-      {
-        name:"Mental",
-        period:33,
-        color:"#00ff00"
-      }
-    ];
-
-    const bioTop=height-bioHeight+8;
-    const bioMid=bioTop+35;
-    const bioAmplitude=23;
-
-    /* Línea central de referencia. */
-    svg+=`
-      <line
-        x1="${left}"
-        y1="${bioMid}"
-        x2="${width-right}"
-        y2="${bioMid}"
-        stroke="#263649"
-        stroke-width="1"
-        stroke-dasharray="3 4"/>
-    `;
-
-    /* Título de la franja. */
-    svg+=`
-      <text
-        x="10"
-        y="${bioTop+10}"
-        fill="#9eafc2"
-        font-size="11"
-        font-weight="600">
-        BIORRITMOS
-      </text>
-    `;
-
-    const bioValues=data.map(sample=>{
-      const sampleTime=new Date(sample.datetime).getTime();
-      const days=(sampleTime-birthUTC)/86400000;
-
-      const values=bioCycles.map(cycle=>
-        Math.sin(2*Math.PI*days/cycle.period)
-      );
-
-      const average=
-        values.reduce((sum,value)=>sum+value,0)/values.length;
-
-      return {
-        values,
-        average
-      };
-    });
-
-    function bioY(value) {
-      return bioMid-value*bioAmplitude;
-    }
-
-    function bioSmoothPath(points) {
-      if(points.length<2) return "";
-
-      let path=`M ${points[0].x} ${points[0].y}`;
-
-      for(let i=0;i<points.length-1;i++) {
-        const p0=points[Math.max(0,i-1)];
-        const p1=points[i];
-        const p2=points[i+1];
-        const p3=points[Math.min(points.length-1,i+2)];
-
-        const c1={
-          x:p1.x+(p2.x-p0.x)/6,
-          y:p1.y+(p2.y-p0.y)/6
-        };
-
-        const c2={
-          x:p2.x-(p3.x-p1.x)/6,
-          y:p2.y-(p3.y-p1.y)/6
-        };
-
-        path+=` C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p2.x} ${p2.y}`;
-      }
-
-      return path;
-    }
-
-    bioCycles.forEach((cycle,cycleIndex)=>{
-      const points=bioValues.map((item,index)=>({
-        x:x(index),
-        y:bioY(item.values[cycleIndex])
-      }));
-
-      const path=bioSmoothPath(points);
-
-      svg+=`
-        <text
-          x="10"
-          y="${bioTop+29+cycleIndex*17}"
-          fill="${cycle.color}"
-          font-size="11">
-          ${cycle.name} · ${cycle.period} días
-        </text>
-
-        <path
-          d="${path}"
-          fill="none"
-          stroke="${cycle.color}"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-      `;
-    });
-
-    /* Promedio de los tres ciclos. */
-    const averagePoints=bioValues.map((item,index)=>({
-      x:x(index),
-      y:bioY(item.average)
-    }));
-
-    svg+=`
-      <path
-        d="${bioSmoothPath(averagePoints)}"
-        fill="none"
-        stroke="#B0B0B0"
-        stroke-width="1.5"
-        stroke-dasharray="4 3"
-        stroke-linecap="round"
-        stroke-linejoin="round"/>
-
-      <text
-        x="${width-right}"
-        y="${bioTop+10}"
-        text-anchor="end"
-        fill="#B0B0B0"
-        font-size="10">
-        Promedio
-      </text>
-    `;
-  }
-
-}
-
-    svg+=`
-      <line x1="${left}" y1="${base}"
-            x2="${width-right}" y2="${base}"
-            stroke="#29394b"
-            stroke-width="1"/>`;
-
-        /* Interpretación que enlaza a Grupo Venus. */
-    const link=groupVenusURL(
-      row.transitName,
-      row.aspect,
-      row.natalName
-    );
-
-    svg+=`
-      <a href="${link}"
-         target="_blank"
-         rel="noopener"
-         style="cursor:pointer">
-
-<!-- Planeta en tránsito SVG -->
-${svgSymbol(
-  row.transitName,
-  10,
-  y+5,
-  40
-)}
-
-<!-- Aspecto SVG -->
-${svgSymbol(
-  row.aspect,
-  52,
-  y+8,
-  27,
-  "aspect"
-)}
-
-<!-- Planeta natal SVG -->
-${svgSymbol(
-  row.natalName,
-  85,
-  y+8,
-  27
-)}
-      </a>`;
-
-    const py=point=>
-      base-(1-point.orb/VISUAL_MAX_ORB)*amplitude;
-
-    let segment=[];
-
-    function flushSegment() {
-      if(segment.length<2) {
-        segment=[];
-        return;
-      }
-
-      const gradientId="direct"+rowIndex;
-
-const curveStyle = $("graphSmoothing").checked
-  ? "verySmooth"
-  : "exact";
-
-const path = buildCurvePath(
-  segment,
-  x,
-  py,
-  curveStyle
-);
-
-      const area=
-        path+
-        ` L ${x(segment[segment.length-1].index)} ${base}`+
-        ` L ${x(segment[0].index)} ${base} Z`;
-
-      svg+=`
-        <path d="${area}"
-              fill="url(#${gradientId})"
-              stroke="none"/>`;
-              
-      /* Franja blanca retrógrada con transición progresiva */
-svg+=`
-  <path
-    d="${area}"
-    fill="url(#retroWhite${rowIndex})"
-    mask="url(#retroMask${rowIndex})"
-    stroke="none"/>
-`;        
-
-      // Resplandor de toda la curva cuando se alcanza su máximo.
-      if(glowActive) {
-        svg+=`
-          <path
-            d="${path}"
-            fill="none"
-            stroke="url(#${gradientId})"
-            stroke-width="8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            filter="url(#transitGlow)"
-            opacity="1"/>
-        `;
-      }
-
-      segment.forEach(point=>{
-        if(point.orb<0.01) {
-          svg+=`
-            <circle cx="${x(point.index)}"
-                    cy="${py(point)}"
-                    r="5"
-                    fill="${color}"/>`;
-        }
-      });
-
-      segment=[];
-    }
-
-    const visibleLimit=Math.min(
-      maxOrb,
-      VISUAL_MAX_ORB
-    );
-    
-        // Localizar el punto de menor orbe de este tránsito.
-    const peakPoint=row.points.reduce((best,point)=>{
-      if(
-        !Number.isFinite(point.orb) ||
-        point.orb>visibleLimit
-      ) {
-        return best;
-      }
-
-      if(!best || point.orb<best.orb) {
-        return point;
-      }
-
-      return best;
-    },null);
-
-    // Comprobar si las 12:00 coinciden con su máximo.
-const glowActive = isToday && peakPoint &&
-  Math.abs(peakPoint.index-centerIndex)<=0.5;
-
-
-let previousPoint=null;
-
-row.points.forEach(point=>{
-  const visible=point.orb<=visibleLimit;
-
-  if(visible) {
-
-
-
-    if(!segment.length) {
-      
-
-      /* Interpolar el punto exacto de entrada. */
-      if(
-        previousPoint &&
-        Number.isFinite(previousPoint.orb) &&
-        previousPoint.orb>visibleLimit
-      ) {
-        const t=
-          (visibleLimit-previousPoint.orb)/
-          (point.orb-previousPoint.orb);
-
-        const entryIndex=
-          previousPoint.index+
-          t*(point.index-previousPoint.index);
-
-        segment.push({
-          index:entryIndex,
-          orb:visibleLimit,
-          retrograde:point.retrograde
-        });
-      }
-    }
-
-    segment.push(point);
-
-  } else {
-
-    /* Interpolar el punto exacto de salida. */
-    if(
-      segment.length &&
-      previousPoint &&
-      Number.isFinite(previousPoint.orb) &&
-      previousPoint.orb<=visibleLimit &&
-      Number.isFinite(point.orb)
-    ) {
-      const t=
-        (visibleLimit-previousPoint.orb)/
-        (point.orb-previousPoint.orb);
-
-      const exitIndex=
-        previousPoint.index+
-        t*(point.index-previousPoint.index);
-
-      segment.push({
-        index:exitIndex,
-        orb:visibleLimit,
-        retrograde:previousPoint.retrograde
-      });
-    }
-
-    flushSegment();
-  }
-
-  previousPoint=point;
-});
-
-flushSegment();
-
-// Iluminar el punto máximo del tránsito.
-if(glowActive && peakPoint) {
-  svg+=`
-    <circle
-      cx="${x(peakPoint.index)}"
-      cy="${py(peakPoint)}"
-      r="6"
-      fill="${color}"
-      filter="url(#transitGlow)"
-      opacity="1"/>
-  `;
-}
-
-  });
-
-// Indicador temporal: rojo en tiempo real, azul en otras fechas.
-svg += `
-  <line
-    x1="${centerX}"
-    y1="0"
-    x2="${centerX}"
-    y2="${height-bottom-bioHeight}"
-    stroke="${isToday ? "#ff0000" : "#2196F3"}"
-    stroke-width="2"
-    opacity="0.65"
-  />
-`;
-
-  svg+="</svg>";
-
-  $("chart").innerHTML=svg;
-}
-
-/* =====================================================
-   TABLA DE RESULTADOS
-===================================================== */
-
-function renderResults(rows) {
-  if(!rows.length) {
-    $("results").innerHTML=
-      '<div class="empty">No se encontraron aspectos.</div>';
-    return;
-  }
-
-  const visibleLimit=Math.min(
-    Number($("orb").value),
-    VISUAL_MAX_ORB
-  );
-
-  const natalColors = {
-    ...PLANET_COLORS,
-    ASC:"#555555",
-    MC:"#555555",
-    NorthNode:"#AFAFAF"
-  };
-
-  $("results").innerHTML=`
-    <table>
-      <thead>
-        <tr>
-          <th>Tránsito</th>
-          <th>Aspecto</th>
-          <th>Posición natal</th>
-          <th>Muestras dentro del orbe</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rows.map(row=>`
-          <tr>
-            <td style="color:${PLANET_COLORS[row.transitName] || "#d9ad58"}">
-              ${NAMES[row.transitName]}
-            </td>
-            <td style="color:${ASPECT_COLORS[row.aspect] || "#edf3fb"}">
-  ${row.aspect}
-</td>
-            <td style="color:${natalColors[row.natalName] || "#edf3fb"}">
-              ${NAMES[row.natalName]}
-            </td>
-            <td>${row.points.filter(p=>
-              p.orb<=visibleLimit
-            ).length}</td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>`;
-}
-
-/* =====================================================
-   CÁLCULO COMPLETO DEL PERIODO
-===================================================== */
-
-async function calculate() {
-  if(calculating) return;
-
-  const vpnCheckPromise = detectVPN();
-
-  calculating=true;
-
-$("calculate").disabled=true;
-$("refresh").disabled=true;
-
-$("previous").disabled=true;
-$("next").disabled=true;
-
-$("previousDay").disabled=true;
-$("nextDay").disabled=true;
-
-$("today").disabled=true;
+  const requestId = ++lastSearch;
 
   try {
-    const center=$("startDate").value;
-const step=Number($("step").value);
-const maxOrb=Number($("orb").value);
 
-if(!center) {
-  throw new Error("Selecciona una fecha central.");
-}
+    const url =
+      GEOCODING +
+      "?name=" + encodeURIComponent(query) +
+      "&count=7&language=es&format=json";
 
-setStatus("Calculando posiciones natales…");
+    const response = await fetch(url);
 
-natal=await calculateNatal();
-
-if(!locationData) {
-  throw new Error(
-    "Selecciona una localidad en las sugerencias."
-  );
-}
-
-    /*
-      La fecha elegida queda en el centro:
-      3 días anteriores + día central + 3 posteriores.
-    */
-    const periodStart=shiftDate(center,-3);
-    const total=6*24/step;
-    const dates=[];
-
-    for(let i=0;i<=total;i++) {
-      dates.push(
-        new Date(
-          dateUTC(periodStart).getTime()+
-          i*step*3600000
-        )
-      );
+    if(!response.ok) {
+      throw new Error("No se pudo consultar Open-Meteo.");
     }
 
-    samples=[];
+    const data = await response.json();
 
-    /* Peticiones por pequeños lotes. */
-    for(let i=0;i<dates.length;i+=3) {
-      const batch=dates.slice(i,i+3);
+    if(requestId !== lastSearch) return;
 
-      const results=await Promise.all(
-        batch.map(async date=>({
-          datetime:date.toISOString(),
-          planets:await calculateTransit(
-            date.toISOString()
-          )
-        }))
-      );
+    const results = data.results || [];
+    const container = $("suggestions");
 
-      samples.push(...results);
+    container.innerHTML = "";
 
-      setStatus(
-        "Consultando efemérides: "+
-        samples.length+"/"+dates.length
-      );
+    if(!results.length) {
+      container.innerHTML =
+        '<div class="suggestion">No se encontraron localidades.</div>';
+
+      container.style.display = "block";
+      return;
     }
 
-    const rows=buildRows(samples,maxOrb);
+    results.forEach(place => {
 
-    renderChart(samples,rows,maxOrb);
-    renderResults(rows);
+      const button = document.createElement("button");
 
-const vpnResult = await vpnCheckPromise;
+      button.type = "button";
+      button.className = "suggestion";
 
-if (vpnResult.detected) {
-  showVPNWarning($("status"), vpnResult);
-} else {
-  setStatus(
-    "Cálculo terminado. "+
-    natal.length+" posiciones natales · "+
-    samples.length+" instantes de tránsito · "+
-    rows.length+" aspectos encontrados.",
-    "success"
-  );
-}
+      const parts = [
+        place.name,
+        place.admin1,
+        place.country
+      ].filter(Boolean);
 
-} catch(error) {
-  console.error(error);
+      button.textContent = [...new Set(parts)].join(", ");
 
-  const message=error.message || "Error desconocido";
+      button.addEventListener("click", () => {
+        choosePlace(place);
+      });
 
-  const missingData =
-    message.includes("Selecciona una localidad") ||
-    message.includes("Completa fecha y hora") ||
-    message.includes("Selecciona una fecha central");
+      container.appendChild(button);
 
-  if(missingData) {
-    setStatus("Faltan datos: "+message,"warning");
-  } else {
-    setStatus("Error: "+message,"error");
-  }
+    });
 
-} finally {
-    calculating=false;
-$("calculate").disabled=false;
-$("refresh").disabled=false;
-
-$("previous").disabled=false;
-$("next").disabled=false;
-
-$("previousDay").disabled=false;
-$("nextDay").disabled=false;
-
-$("today").disabled=false;
-  }
-}
-
-/* =====================================================
-   NAVEGACIÓN TEMPORAL
-===================================================== */
-
-$("calculate").onclick=calculate;
-$("refresh").onclick=calculate;
-
-$("step").addEventListener("change", () => {
-  if(natal.length) calculate();
-});
-
-$("graphSmoothing").addEventListener("change", () => {
-
-  // Vibración instantánea al cambiar de estado.
-  if (navigator.vibrate) {
-    navigator.vibrate(25);
-  }
-
-  // Actualizar la gráfica.
-  calculate();
-
-});
-
-/* =====================================================
-   RETROCEDER UNA SEMANA
-===================================================== */
-
-$("previous").onclick=()=>{
-  if(!$("startDate").value) return;
-
-  $("startDate").value=shiftDate(
-    $("startDate").value,-7
-  );
-
-  if(natal.length) calculate();
-};
-
-
-/* =====================================================
-   AVANZAR UNA SEMANA
-===================================================== */
-
-$("next").onclick=()=>{
-  if(!$("startDate").value) return;
-
-  $("startDate").value=shiftDate(
-    $("startDate").value,7
-  );
-
-  if(natal.length) calculate();
-};
-
-
-/* =====================================================
-   RETROCEDER UN DÍA
-===================================================== */
-
-$("previousDay").onclick=()=>{
-  if(!$("startDate").value) return;
-
-  $("startDate").value=shiftDate(
-    $("startDate").value,-1
-  );
-
-  if(natal.length) calculate();
-};
-
-
-/* =====================================================
-   AVANZAR UN DÍA
-===================================================== */
-
-$("nextDay").onclick=()=>{
-  if(!$("startDate").value) return;
-
-  $("startDate").value=shiftDate(
-    $("startDate").value,1
-  );
-
-  if(natal.length) calculate();
-};
-
-/* =====================================================
-   IR AL DÍA ACTUAL
-===================================================== */
-
-$("today").onclick = () => {
-  $("startDate").value = getRealDateString();
-
-  if(natal.length) calculate();
-};
-
-/* =====================================================
-   INICIALIZACIÓN
-===================================================== */
-
-(async function initializePage() {
-  try {
-    await initRealClock();
-
-    $("startDate").value = getRealDateString();
+    container.style.display = "block";
 
   } catch(error) {
-    console.error("Error al sincronizar el reloj:", error);
-
-    // Utilizar la fecha del dispositivo como alternativa.
-    $("startDate").value = getRealDateString();
 
     setStatus(
-      "No se pudo sincronizar la fecha y hora online. Se utiliza la fecha del dispositivo.",
+      "Error buscando localidades: " + error.message,
+      "error"
+    );
+
+  }
+
+}
+
+
+async function choosePlace(place) {
+
+  selectedLocation = {
+    latitude:Number(place.latitude),
+    longitude:Number(place.longitude),
+    name:place.name,
+    country:place.country || "",
+    timezone:place.timezone || null
+  };
+
+  $("place").value =
+    [place.name,place.country].filter(Boolean).join(", ");
+
+  $("suggestions").style.display = "none";
+
+  $("selectedPlace").textContent =
+    "Localidad seleccionada: " +
+    $("place").value +
+    " · " +
+    selectedLocation.latitude.toFixed(4) +
+    ", " +
+    selectedLocation.longitude.toFixed(4);
+
+  setStatus("Obteniendo zona horaria de la localidad...","info");
+
+  try {
+
+    const url =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=" + selectedLocation.latitude +
+      "&longitude=" + selectedLocation.longitude +
+      "&current=temperature_2m&timezone=auto";
+
+    const response = await fetch(url);
+
+    if(!response.ok) {
+      throw new Error("No se pudo obtener la zona horaria.");
+    }
+
+    const data = await response.json();
+
+    if(data.timezone) {
+      selectedLocation.timezone = data.timezone;
+    }
+
+    if(!selectedLocation.timezone) {
+      selectedLocation.timezone =
+        Intl.DateTimeFormat().resolvedOptions().timeZone;
+    }
+
+    $("selectedPlace").textContent +=
+      " · Zona horaria: " + selectedLocation.timezone;
+
+    setStatus("Localidad y zona horaria seleccionadas.");
+
+  } catch(error) {
+
+    selectedLocation.timezone =
+      Intl.DateTimeFormat().resolvedOptions().timeZone ||
+      "Europe/Madrid";
+
+    setStatus(
+      "No se pudo detectar la zona horaria automáticamente. " +
+      "Se utilizará la zona horaria del dispositivo: " +
+      selectedLocation.timezone,
       "warning"
     );
+
   }
-})();
+
+}
 
 
-/* =====================================================
-   ASTRODIAMOND — MOTOR DE ESTIRAMIENTO ELÁSTICO
-===================================================== */
+/* =========================================
+   CONVERSIÓN DE HORA LOCAL A UTC
+========================================= */
+
+function localBirthToUTC(dateValue,timeValue,timeZone) {
+
+  const [year,month,day] =
+    dateValue.split("-").map(Number);
+
+  const [hour,minute] =
+    timeValue.split(":").map(Number);
+
+  const target = Date.UTC(
+    year,
+    month-1,
+    day,
+    hour,
+    minute,
+    0
+  );
+
+  let result = target;
+
+  const formatter = new Intl.DateTimeFormat(
+    "en-GB",
+    {
+      timeZone,
+      year:"numeric",
+      month:"2-digit",
+      day:"2-digit",
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hourCycle:"h23"
+    }
+  );
+
+  for(let i=0;i<4;i++) {
+
+    const parts = formatter.formatToParts(
+      new Date(result)
+    );
+
+    const values = {};
+
+    parts.forEach(part => {
+      if(part.type !== "literal") {
+        values[part.type] = Number(part.value);
+      }
+    });
+
+    const represented = Date.UTC(
+      values.year,
+      values.month-1,
+      values.day,
+      values.hour,
+      values.minute,
+      values.second
+    );
+
+    result += target-represented;
+
+  }
+
+  return new Date(result);
+
+}
+
+
+/* =========================================
+   PETICIONES API
+========================================= */
+
+async function fetchJSON(url) {
+
+  let lastError;
+
+  for(let attempt=0;attempt<3;attempt++) {
+
+    try {
+
+      const controller = new AbortController();
+
+      const timeout = setTimeout(
+        () => controller.abort(),
+        30000
+      );
+
+      const response = await fetch(url,{
+        signal:controller.signal
+      });
+
+      clearTimeout(timeout);
+
+      const text = await response.text();
+
+      let data;
+
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error(
+          "La API no devolvió JSON válido: " +
+          text.slice(0,200)
+        );
+      }
+
+      if(!response.ok) {
+        throw new Error(
+          "Error HTTP " + response.status +
+          ": " + JSON.stringify(data).slice(0,250)
+        );
+      }
+
+      return data;
+
+    } catch(error) {
+
+      lastError = error;
+
+      if(attempt < 2) {
+        await new Promise(resolve =>
+          setTimeout(resolve,1000*(attempt+1))
+        );
+      }
+
+    }
+
+  }
+
+  throw lastError;
+
+}
+
+
+/* =========================================
+   OBTENER CÚSPIDES NATALES
+========================================= */
+
+function extractCusps(data) {
+
+  let raw =
+    data.houses?.cusps ??
+    data.cusps ??
+    data.house_cusps ??
+    data.houses;
+
+  if(!Array.isArray(raw)) {
+    throw new Error(
+      "No se encontraron las cúspides en la respuesta de casas."
+    );
+  }
+
+  const cusps = raw.map(item => {
+
+    if(typeof item === "number") {
+      return item;
+    }
+
+    if(typeof item === "object" && item !== null) {
+
+      return Number(
+        item.longitude ??
+        item.cusp ??
+        item.position ??
+        item.degree
+      );
+
+    }
+
+    return Number(item);
+
+  });
+
+  if(cusps.length === 13 && cusps[0] === 0) {
+    cusps.shift();
+  }
+
+  if(cusps.length !== 12 ||
+     cusps.some(value => !Number.isFinite(value))) {
+
+    throw new Error(
+      "Las cúspides recibidas no contienen 12 longitudes válidas. " +
+      JSON.stringify(raw).slice(0,300)
+    );
+
+  }
+
+  return cusps.map(value =>
+    ((value%360)+360)%360
+  );
+
+}
+
+
+async function getNatalCusps() {
+
+  const date = $("birthDate").value;
+  const time = $("birthTime").value;
+
+  if(!date || !time) {
+    throw new Error("Introduce la fecha y hora de nacimiento.");
+  }
+
+  const birthUTC = localBirthToUTC(
+    date,
+    time,
+    selectedLocation.timezone
+  );
+
+  const params = new URLSearchParams({
+    datetime:birthUTC.toISOString(),
+    lat:String(selectedLocation.latitude),
+    lon:String(selectedLocation.longitude),
+    hsys:$("houseSystem").value,
+    tropical:"true"
+  });
+
+  const data = await fetchJSON(
+    API + "/v1/houses?" + params.toString()
+  );
+
+  return extractCusps(data);
+
+}
+
+
+/* =========================================
+   OBTENER POSICIONES PLANETARIAS
+========================================= */
+
+function extractPlanets(data) {
+
+  const raw =
+    data.planets ??
+    data.positions ??
+    data;
+
+  const result = {};
+
+  PLANETS.forEach(name => {
+
+    let item =
+      raw[name] ??
+      raw[name.toLowerCase()];
+
+    if(!item && Array.isArray(raw)) {
+
+      item = raw.find(entry => {
+
+        const key =
+          entry.name ??
+          entry.planet ??
+          entry.body;
+
+        return String(key).toLowerCase() ===
+          name.toLowerCase();
+
+      });
+
+    }
+
+    if(item === undefined || item === null) {
+      return;
+    }
+
+    const longitude =
+      typeof item === "number"
+        ? item
+        : Number(
+            item.longitude ??
+            item.lon ??
+            item.longitude_deg ??
+            item.position?.longitude
+          );
+
+    if(!Number.isFinite(longitude)) {
+      return;
+    }
+
+    const speed = Number(
+      item.speed_longitude ??
+      item.longitude_speed ??
+      item.speed ??
+      0
+    );
+
+    result[name] = {
+      longitude:((longitude%360)+360)%360,
+      retrograde:
+        item.is_retrograde ??
+        item.retrograde ??
+        (Number.isFinite(speed) && speed < 0)
+    };
+
+  });
+
+  return result;
+
+}
+
+
+async function getPlanetPositions(date) {
+
+  const params = new URLSearchParams({
+    datetime:date.toISOString(),
+    tropical:"true"
+  });
+
+  const data = await fetchJSON(
+    API + "/v1/planets?" + params.toString()
+  );
+
+  const planets = extractPlanets(data);
+
+  const missing = PLANETS.filter(
+    name => !planets[name]
+  );
+
+  if(missing.length) {
+
+    throw new Error(
+      "No se encontraron las longitudes de: " +
+      missing.join(", ") +
+      ". Respuesta recibida: " +
+      JSON.stringify(data).slice(0,500)
+    );
+
+  }
+
+  return planets;
+
+}
+
+
+/* =========================================
+   DETERMINAR CASA DE UN PLANETA
+========================================= */
+
+function getHouse(longitude,cusps) {
+
+  const lon = ((longitude%360)+360)%360;
+
+  for(let i=0;i<12;i++) {
+
+    const start = cusps[i];
+    const end = cusps[(i+1)%12];
+
+    let inside;
+
+    if(start < end) {
+      inside = lon >= start && lon < end;
+    } else {
+      inside = lon >= start || lon < end;
+    }
+
+    if(inside) {
+      return i+1;
+    }
+
+  }
+
+  return 12;
+
+}
+
+
+/* =========================================
+   CALCULAR TRÁNSITOS ANUALES
+========================================= */
+
+async function calculateYear(cusps,year) {
+
+  const start = new Date(
+    Date.UTC(year,0,1,12,0,0)
+  );
+
+  const end = new Date(
+    Date.UTC(year+1,0,1,12,0,0)
+  );
+
+  const dates = [];
+
+  for(let date=new Date(start);
+      date<end;
+      date.setUTCDate(date.getUTCDate()+1)) {
+
+    dates.push(new Date(date));
+
+  }
+
+  const result = [];
+
+  let completed = 0;
+  const concurrency = 4;
+
+  for(let i=0;i<dates.length;i+=concurrency) {
+
+    const batch = dates.slice(i,i+concurrency);
+
+    const responses = await Promise.all(
+      batch.map(async date => {
+
+        const positions = await getPlanetPositions(date);
+
+        const sample = {
+          date,
+          planets:{}
+        };
+
+        PLANETS.forEach(name => {
+
+          const position = positions[name];
+
+          sample.planets[name] = {
+            longitude:position.longitude,
+            house:getHouse(position.longitude,cusps),
+            retrograde:position.retrograde
+          };
+
+        });
+
+        return sample;
+
+      })
+    );
+
+    result.push(...responses);
+
+    completed += batch.length;
+
+    setStatus(
+      "Calculando posiciones planetarias: " +
+      completed + " de " + dates.length +
+      " días (" +
+      Math.round(completed/dates.length*100) +
+      "%).",
+      "info"
+    );
+
+  }
+
+  return result;
+
+}
+
+
+/* =========================================
+   GENERAR GRÁFICA SVG
+========================================= */
+
+function renderChart(data,year) {
+
+  const svg = $("chart");
+
+  const width = 1000;
+  const height = 530;
+
+  const left = 100;
+  const right = 980;
+  const top = 35;
+  const bottom = 445;
+
+  const plotWidth = right-left;
+  const plotHeight = bottom-top;
+
+  const total = data.length-1;
+
+  const x = index =>
+    left+(index/total)*plotWidth;
+
+  const y = house =>
+    top+((house-1)/11)*plotHeight;
+
+  let html = `
+    <rect
+      x="${left}"
+      y="${top}"
+      width="${plotWidth}"
+      height="${plotHeight}"
+      fill="none"
+      stroke="rgba(255,255,255,.15)"
+    />
+  `;
+
+  /* Filas de casas */
+
+  for(let house=1;house<=12;house++) {
+
+    const yy = y(house);
+
+    html += `
+      <line
+        x1="${left}"
+        y1="${yy}"
+        x2="${right}"
+        y2="${yy}"
+        stroke="rgba(255,255,255,.13)"
+        stroke-dasharray="3 5"
+      />
+
+      <text
+        x="${left-12}"
+        y="${yy+4}"
+        fill="#a9b6c9"
+        font-size="12"
+        text-anchor="end"
+      >Casa ${house}</text>
+    `;
+
+  }
+
+  /* Meses */
+
+  for(let month=0;month<12;month++) {
+
+    const index = data.findIndex(sample =>
+      sample.date.getUTCMonth() === month &&
+      sample.date.getUTCDate() === 1
+    );
+
+    if(index < 0) continue;
+
+    const xx = x(index);
+
+    html += `
+      <line
+        x1="${xx}"
+        y1="${top}"
+        x2="${xx}"
+        y2="${bottom}"
+        stroke="rgba(255,255,255,.12)"
+      />
+
+      <text
+        x="${xx+3}"
+        y="${bottom+22}"
+        fill="#a9b6c9"
+        font-size="11"
+      >${MONTHS[month]}</text>
+    `;
+
+  }
+
+/* Líneas planetarias */
+
+PLANETS.forEach(name => {
+
+  const color = COLORS[name];
+
+  let path = "";
+  let retroPath = "";
+  let previous = null;
+  let retroActive = false;
+
+  data.forEach((sample,index) => {
+
+    const current = sample.planets[name];
+
+    const xx = x(index);
+    const yy = y(current.house);
+
+    if(!previous) {
+
+      path = `M ${xx} ${yy}`;
+
+    } else {
+
+      const previousX = x(index-1);
+      const previousY = y(previous.house);
+
+      /* Trayectoria directa */
+      path += ` H ${xx} V ${yy}`;
+
+      /* Detectar si este tramo pertenece al movimiento retrógrado */
+      const isRetro =
+        previous.retrograde || current.retrograde;
+
+      if(isRetro) {
+
+        /* Iniciar un tramo retrógrado continuo */
+        if(!retroActive) {
+          retroPath += ` M ${previousX} ${previousY}`;
+        }
+
+        /* Continuar el mismo tramo sin reiniciar el patrón */
+        retroPath += ` H ${xx} V ${yy}`;
+
+      }
+
+      retroActive = isRetro;
+
+    }
+
+    previous = current;
+
+  });
+
+  /* Trayectoria directa */
+  html += `
+    <path
+      data-planet="${name}"
+      d="${path}"
+      fill="none"
+      stroke="${color}"
+      stroke-width="2.3"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      opacity=".9"
+    />
+  `;
+
+  /* Superposición discontinua retrógrada */
+  if(retroPath) {
+
+    html += `
+      <path
+        data-planet="${name}"
+        d="${retroPath}"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.3"
+        stroke-dasharray="5 4"
+        stroke-linejoin="round"
+        stroke-linecap="butt"
+        opacity="1"
+      />
+    `;
+
+  }
+
+});
+
+  /* Etiquetas */
+
+  html += `
+    <text
+      x="${left}"
+      y="500"
+      fill="#8d9bb0"
+      font-size="12"
+    >${year}</text>
+
+    <text
+      x="${right}"
+      y="500"
+      fill="#8d9bb0"
+      font-size="12"
+      text-anchor="end"
+    >Evolución anual · Casas natales</text>
+  `;
+
+  svg.innerHTML = html;
+
+  svg.setAttribute("viewBox",
+    `0 0 ${width} ${height}`
+  );
+
+  renderLegend();
+  updatePlanetVisibility();
+
+  $("chartInfo").textContent =
+    "Año " + year +
+    " · " + data.length +
+    " muestras diarias · 12 casas natales.";
+
+}
+
+
+
+/* =========================================
+   LEYENDA INTERACTIVA
+========================================= */
+
+function updatePlanetVisibility() {
+
+  // Fade in / fade out de las líneas planetarias
+  document.querySelectorAll("#chart path[data-planet]")
+    .forEach(path => {
+
+      const name = path.getAttribute("data-planet");
+
+      const visible =
+        selectedPlanet === null ||
+        selectedPlanet === name;
+
+      path.classList.toggle("visible", visible);
+
+    });
+
+  // Actualizar la leyenda
+  document.querySelectorAll(".legend-item")
+    .forEach(item => {
+
+      const name = item.dataset.planet;
+
+      item.classList.toggle(
+        "active",
+        selectedPlanet === name
+      );
+
+      item.style.opacity =
+        selectedPlanet !== null &&
+        selectedPlanet !== name
+          ? ".35"
+          : "1";
+
+    });
+
+}
+
+function renderLegend() {
+
+  $("legend").innerHTML = "";
+
+  PLANETS.forEach(name => {
+
+    const item = document.createElement("div");
+
+    item.className = "legend-item";
+    item.dataset.planet = name;
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
+
+    item.title =
+      "Mostrar únicamente " +
+      PLANET_NAMES[name];
+
+    item.innerHTML = `
+      <span
+        class="legend-color"
+        style="background:${COLORS[name]}"
+      ></span>
+      <span>${PLANET_NAMES[name]}</span>
+    `;
+
+    // Seleccionar o deseleccionar planeta
+    function togglePlanet() {
+
+      selectedPlanet =
+        selectedPlanet === name
+          ? null
+          : name;
+
+      updatePlanetVisibility();
+
+    }
+
+    item.addEventListener("click", togglePlanet);
+
+    item.addEventListener("keydown", event => {
+
+      if(event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        togglePlanet();
+      }
+
+    });
+
+    $("legend").appendChild(item);
+
+  });
+
+  updatePlanetVisibility();
+
+}
+
+
+
+/* =========================================
+   DETECTAR CAMBIOS DE CASA
+========================================= */
+
+function renderEvents(data) {
+
+  const events = [];
+
+  PLANETS.forEach(name => {
+
+    for(let i=1;i<data.length;i++) {
+
+      const previous = data[i-1].planets[name];
+      const current = data[i].planets[name];
+
+      if(previous.house !== current.house) {
+
+        events.push({
+          name,
+          date:data[i].date,
+          from:previous.house,
+          to:current.house,
+          retrograde:current.retrograde
+        });
+
+      }
+
+    }
+
+  });
+
+  events.sort((a,b) =>
+    a.date-b.date
+  );
+
+  const container = $("events");
+
+  container.innerHTML = "";
+
+  if(!events.length) {
+
+    container.innerHTML =
+      '<div class="note">No se han detectado cambios de casa.</div>';
+
+    return;
+
+  }
+
+  events.forEach(event => {
+
+    const div = document.createElement("div");
+
+    div.className = "event";
+
+    const date = event.date.toLocaleDateString(
+      "es-ES",
+      {
+        day:"2-digit",
+        month:"short",
+        timeZone:"UTC"
+      }
+    );
+
+    div.innerHTML = `
+      <span>
+        <span
+          class="event-name"
+          style="color:${COLORS[event.name]}"
+        >${PLANET_NAMES[event.name]}</span>
+        · Casa ${event.from} → Casa ${event.to}
+        ${event.retrograde ? " · ℞" : ""}
+      </span>
+      <span class="event-date">${date}</span>
+    `;
+
+    container.appendChild(div);
+
+  });
+
+}
+
+/* =========================================
+   POSICIONES PLANETARIAS DEL MES
+========================================= */
+
+function formatMonthlyDate(date) {
+
+  return date.toLocaleDateString(
+    "es-ES",
+    {
+      day:"2-digit",
+      month:"short",
+      timeZone:"UTC"
+    }
+  );
+
+}
+
+
+function createGroupVenusURL(planet,house) {
+
+  const params = new URLSearchParams({
+    tabla:"tratsp",
+    cla:PLANET_CODES[planet] + "en " + house,
+    ORB:"99",
+    idioma:"E",
+    sexo:"V"
+  });
+
+  return "https://grupovenus.com/sacainter.asp?" +
+    params.toString();
+
+}
+
+
+function renderMonthlyPositions(data,year,month) {
+
+  const container = $("monthlyResults");
+  const status = $("monthlyStatus");
+
+  container.innerHTML = "";
+
+  if(!data || !data.length) {
+
+    status.textContent =
+      "Todavía no hay datos anuales calculados.";
+
+    return;
+
+  }
+
+  const samples = data.filter(sample =>
+    sample.date.getUTCFullYear() === year &&
+    sample.date.getUTCMonth() === month
+  );
+
+  if(!samples.length) {
+
+    status.textContent =
+      "No hay muestras disponibles para este mes.";
+
+    return;
+
+  }
+
+  const monthName = new Date(
+    Date.UTC(year,month,1)
+  ).toLocaleDateString(
+    "es-ES",
+    {
+      month:"long",
+      year:"numeric",
+      timeZone:"UTC"
+    }
+  );
+
+  status.textContent =
+    "Posiciones planetarias correspondientes a " +
+    monthName + ".";
+
+  PLANETS.forEach(name => {
+
+    const segments = [];
+    let currentSegment = null;
+
+    samples.forEach(sample => {
+
+      const position = sample.planets[name];
+
+      if(!position) return;
+
+      if(
+        !currentSegment ||
+        currentSegment.house !== position.house
+      ) {
+
+        if(currentSegment) {
+          segments.push(currentSegment);
+        }
+
+        currentSegment = {
+          house:position.house,
+          start:sample.date,
+          end:sample.date,
+          retrograde:position.retrograde
+        };
+
+      } else {
+
+        currentSegment.end = sample.date;
+
+        if(position.retrograde) {
+          currentSegment.retrograde = true;
+        }
+
+      }
+
+    });
+
+    if(currentSegment) {
+      segments.push(currentSegment);
+    }
+
+    const planetCard = document.createElement("div");
+
+    planetCard.className = "monthly-planet";
+
+    const title = document.createElement("div");
+
+    title.className = "monthly-planet-title";
+
+    const symbol = document.createElement("span");
+
+symbol.className = "monthly-planet-symbol";
+symbol.innerHTML = svgPlanetSymbol(name,24);
+symbol.style.display = "inline-flex";
+symbol.style.alignItems = "center";
+
+    const planetName = document.createElement("span");
+
+    planetName.textContent = PLANET_NAMES[name];
+
+    title.appendChild(symbol);
+    title.appendChild(planetName);
+
+    const positions = document.createElement("div");
+
+    positions.className = "monthly-positions";
+
+    segments.forEach(segment => {
+
+const link = document.createElement("glass-button");
+
+link.className = "monthly-position-link";
+
+link.setAttribute(
+  "href",
+  createGroupVenusURL(name, segment.house)
+);
+
+link.setAttribute("target", "_blank");
+link.setAttribute("rel", "noopener noreferrer");
+
+      const house = document.createElement("span");
+
+      house.className = "monthly-position-house";
+
+      house.textContent =
+        "Casa " + segment.house +
+        (segment.retrograde ? " ℞" : "");
+
+      const dates = document.createElement("span");
+
+      dates.className = "monthly-position-date";
+
+      if(
+        segment.start.getTime() ===
+        segment.end.getTime()
+      ) {
+
+        dates.textContent =
+          formatMonthlyDate(segment.start);
+
+      } else {
+
+        dates.textContent =
+          formatMonthlyDate(segment.start) +
+          " – " +
+          formatMonthlyDate(segment.end);
+
+      }
+
+const content = document.createElement("div");
+content.className = "monthly-position-content";
+
+content.appendChild(dates);
+content.appendChild(house);
+
+link.appendChild(content);
+
+      link.title =
+        PLANET_NAMES[name] +
+        " en casa " + segment.house +
+        " · Abrir interpretación en Grupo Venus";
+
+      positions.appendChild(link);
+
+    });
+
+    planetCard.appendChild(title);
+    planetCard.appendChild(positions);
+
+    container.appendChild(planetCard);
+
+  });
+
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
+function setStatus(message,type="info") {
+
+  const status = $("status");
+
+  status.textContent = message;
+  status.className = "status " + type;
+
+}
+
+
+async function calculate() {
+
+  const button = $("calculate");
+
+  try {
+
+    if(!selectedLocation) {
+      throw new Error(
+        "Seleccione una localidad de las sugerencias."
+      );
+    }
+
+    const year = Number($("year").value);
+
+    if(!Number.isInteger(year) ||
+       year<1800 ||
+       year>2500) {
+
+      throw new Error(
+        "Introduce un año válido entre 1800 y 2500."
+      );
+
+    }
+
+    if(!selectedLocation.timezone) {
+      throw new Error(
+        "No se ha podido determinar la zona horaria de la localidad."
+      );
+    }
+
+    button.disabled = true;
+
+$("chart").innerHTML = "";
+$("events").innerHTML = "";
+$("monthlyResults").innerHTML = "";
+
+annualData = null;
+calculatedYear = null;
+
+$("monthlyStatus").textContent =
+  "Calculando las posiciones del año...";
+
+    setStatus(
+      "Calculando las casas natales...",
+      "info"
+    );
+
+    const cusps = await getNatalCusps();
+
+    setStatus(
+      "Casas natales calculadas. Preparando posiciones del año...",
+      "info"
+    );
+
+const data = await calculateYear(cusps,year);
+
+/* Guardar los datos para la consulta mensual */
+
+annualData = data;
+calculatedYear = year;
+
+/* Dibujar las secciones */
+
+renderChart(data,year);
+renderEvents(data);
+
+renderMonthlyPositions(
+  data,
+  year,
+  Number($("monthSelect").value)
+);
+
+    setStatus(
+      "Cálculo completado. " +
+      data.length + " días analizados.",
+      "success"
+    );
+
+  } catch(error) {
+
+    console.error(error);
+
+    setStatus(
+      "No se pudo completar el cálculo:\n" +
+      error.message,
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+}
+
+
+$("calculate").addEventListener(
+  "click",
+  calculate
+);
+
+/* =========================================
+   CAMBIAR MES DE CONSULTA
+========================================= */
+
+$("monthSelect").addEventListener(
+  "change",
+  () => {
+
+    if(!annualData) {
+
+      $("monthlyStatus").textContent =
+        "Primero debes calcular las posiciones anuales.";
+
+      return;
+
+    }
+
+    renderMonthlyPositions(
+      annualData,
+      calculatedYear,
+      Number($("monthSelect").value)
+    );
+
+  }
+);
+
+/* =========================================
+   ELASTIC OVERSCROLL
+========================================= */
 
 (function initElasticOverscroll() {
 
   let startX = 0;
   let startY = 0;
+
   let activeTarget = null;
   let activeAxis = null;
-  let activeOrigin = null;
 
   const MAX_STRETCH = 55;
   const STRETCH_FACTOR = 0.22;
 
   function getTarget(axis, originalTarget) {
 
-    // Desplazamiento horizontal de la gráfica.
-    if (axis === "x") {
-      const chart = originalTarget.closest(".chart-wrap");
+    if(axis === "x") {
 
-      if (
+      const chart = originalTarget.closest(".chart-scroll");
+
+      if(
         chart &&
         chart.scrollWidth > chart.clientWidth + 1
       ) {
-        return {
-          element: chart,
-          content: chart.querySelector("svg"),
-          type: "horizontal"
-        };
-      }
 
-      // Desplazamiento horizontal de la tabla.
-      const results = originalTarget.closest(".results-scroll");
-
-      if (
-        results &&
-        results.scrollWidth > results.clientWidth + 1
-      ) {
         return {
-          element: results,
-          content: $("results"),
-          type: "horizontal"
+          element:chart,
+          content:chart.querySelector("#chart"),
+          type:"horizontal"
         };
+
       }
 
       return null;
+
     }
 
-    // Desplazamiento vertical de aspectos encontrados.
-    const results = originalTarget.closest(".results-scroll");
+    const events = originalTarget.closest(".events");
 
-    if (
-      results &&
-      results.scrollHeight > results.clientHeight + 1
+    if(
+      events &&
+      events.scrollHeight > events.clientHeight + 1
     ) {
+
       return {
-        element: results,
-        content: $("results"),
-        type: "vertical"
+        element:events,
+        content:events,
+        type:"vertical"
       };
+
     }
 
-    // Desplazamiento vertical de toda la página.
     return {
-      element: document.scrollingElement,
-      content: document.querySelector("main"),
-      type: "page"
+      element:document.scrollingElement,
+      content:document.querySelector("main"),
+      type:"page"
     };
+
   }
 
-  function isAtEdge(target, axis, delta) {
+
+  function isAtEdge(target,axis,delta) {
 
     const element = target.element;
 
-    if (target.type === "page") {
+    if(target.type === "page") {
 
       const maxScroll =
         element.scrollHeight - window.innerHeight;
 
-      if (axis === "y") {
+      if(axis === "y") {
+
         return delta > 0
           ? window.scrollY <= 0
           : window.scrollY >= maxScroll - 1;
+
       }
 
       return false;
+
     }
 
-    if (axis === "y") {
+    if(axis === "y") {
 
       const maxScroll =
         element.scrollHeight - element.clientHeight;
@@ -2900,6 +2569,7 @@ $("today").onclick = () => {
       return delta > 0
         ? element.scrollTop <= 0
         : element.scrollTop >= maxScroll - 1;
+
     }
 
     const maxScroll =
@@ -2908,13 +2578,15 @@ $("today").onclick = () => {
     return delta > 0
       ? element.scrollLeft <= 0
       : element.scrollLeft >= maxScroll - 1;
+
   }
 
-  function applyStretch(target, axis, delta) {
+
+  function applyStretch(target,axis,delta) {
 
     const content = target.content;
 
-    if (!content) return;
+    if(!content) return;
 
     const distance = Math.min(
       Math.abs(delta) * STRETCH_FACTOR,
@@ -2927,124 +2599,159 @@ $("today").onclick = () => {
 
     content.style.transition = "none";
 
-    if (axis === "y") {
+    if(axis === "y") {
 
       content.style.transformOrigin =
-        direction > 0 ? "center top" : "center bottom";
+        direction > 0
+          ? "center top"
+          : "center bottom";
 
       content.style.transform =
-        `translate3d(0, ${distance * direction * 0.35}px, 0) scaleY(${scale})`;
+        `translate3d(0,${distance*direction*.35}px,0) scaleY(${scale})`;
 
     } else {
 
       content.style.transformOrigin =
-        direction > 0 ? "left center" : "right center";
+        direction > 0
+          ? "left center"
+          : "right center";
 
       content.style.transform =
-        `translate3d(${distance * direction * 0.35}px, 0, 0) scaleX(${scale})`;
+        `translate3d(${distance*direction*.35}px,0,0) scaleX(${scale})`;
+
     }
+
   }
+
 
   function releaseStretch() {
 
-    if (!activeTarget || !activeTarget.content) return;
+    if(!activeTarget || !activeTarget.content) {
+      activeTarget = null;
+      activeAxis = null;
+      return;
+    }
 
     const content = activeTarget.content;
 
     content.style.transition =
-      "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+      "transform 420ms cubic-bezier(0.22,1,0.36,1)";
 
     content.style.transform =
-      "translate3d(0, 0, 0) scale(1)";
+      "translate3d(0,0,0) scale(1)";
 
     activeTarget = null;
     activeAxis = null;
-    activeOrigin = null;
+
   }
 
-  document.addEventListener("touchstart", event => {
 
-    if (event.touches.length !== 1) return;
+  document.addEventListener(
+    "touchstart",
+    event => {
 
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
+      if(event.touches.length !== 1) return;
 
-    activeTarget = null;
-    activeAxis = null;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
 
-  }, { passive: true });
+      activeTarget = null;
+      activeAxis = null;
 
-  document.addEventListener("touchmove", event => {
+    },
+    {passive:true}
+  );
 
-    if (event.touches.length !== 1) return;
 
-    const touch = event.touches[0];
+  document.addEventListener(
+    "touchmove",
+    event => {
 
-    const deltaX = touch.clientX - startX;
-    const deltaY = touch.clientY - startY;
+      if(event.touches.length !== 1) return;
 
-    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 5) {
-      return;
-    }
+      const touch = event.touches[0];
 
-    const axis =
-      Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
+      const deltaX = touch.clientX - startX;
+      const deltaY = touch.clientY - startY;
 
-    const delta = axis === "x" ? deltaX : deltaY;
+      if(
+        Math.max(
+          Math.abs(deltaX),
+          Math.abs(deltaY)
+        ) < 5
+      ) {
+        return;
+      }
 
-    const target = getTarget(axis, event.target);
+      const axis =
+        Math.abs(deltaX) > Math.abs(deltaY)
+          ? "x"
+          : "y";
 
-    if (!target || !target.content) {
-      releaseStretch();
-      return;
-    }
+      const delta =
+        axis === "x"
+          ? deltaX
+          : deltaY;
 
-    if (!isAtEdge(target, axis, delta)) {
-      releaseStretch();
-      return;
-    }
+      const originalTarget =
+        event.target instanceof Element
+          ? event.target
+          : event.target.parentElement;
 
-    if (
-      activeTarget &&
-      (
-        activeTarget.content !== target.content ||
-        activeAxis !== axis
-      )
-    ) {
-      releaseStretch();
-    }
+      if(!originalTarget) return;
 
-    activeTarget = target;
-    activeAxis = axis;
+      const target = getTarget(
+        axis,
+        originalTarget
+      );
 
-    applyStretch(target, axis, delta);
+      if(!target || !target.content) {
+        releaseStretch();
+        return;
+      }
 
-  }, { passive: false });
+      if(!isAtEdge(target,axis,delta)) {
+        releaseStretch();
+        return;
+      }
 
-  document.addEventListener("touchend", releaseStretch, {
-    passive: true
-  });
+      if(
+        activeTarget &&
+        (
+          activeTarget.content !== target.content ||
+          activeAxis !== axis
+        )
+      ) {
+        releaseStretch();
+      }
 
-  document.addEventListener("touchcancel", releaseStretch, {
-    passive: true
-  });
+      activeTarget = target;
+      activeAxis = axis;
+
+      applyStretch(
+        target,
+        axis,
+        delta
+      );
+
+    },
+    {passive:false}
+  );
+
+
+  document.addEventListener(
+    "touchend",
+    releaseStretch,
+    {passive:true}
+  );
+
+  document.addEventListener(
+    "touchcancel",
+    releaseStretch,
+    {passive:true}
+  );
 
 })();
 </script>
-
-<script
-  type="module"
-  src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js">
-</script>
-
-<script>
-const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-if (movimientoReducido.matches) { 
-    alert("Es posible que las animaciones de tu sistema operativo est\u00E9n desactivadas.\n\nEsto puede impedir que algunos efectos de movimiento, elasticidad y deformaci\u00F3n funcionen correctamente.\n\n" +
-        "Activa las animaciones del sistema para intentar efectuar todas las animaciones de la web.");
-}
-</script>
-
 </body>
 </html>
