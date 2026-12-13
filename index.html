@@ -803,10 +803,109 @@ glass-button{
 
 </head>
 
+<!-- █████ -->
+<!-- SKELETON EXTERNO -->
+
+<div id="skeleton-container">
+  <iframe id="skeleton-frame" title="Skeleton"></iframe>
+</div>
+
+<style>
+#skeleton-container {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #0f1219;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#skeleton-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#skeleton-container.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#after-element {
+  display: none;
+}
+</style>
+
+
+<script>
+(() => {
+
+  const URL_HTML =
+    "https://raw.githubusercontent.com/SkeletonORACLE/TransitProSK/refs/heads/main/index.html";
+
+  const container =
+    document.getElementById("skeleton-container");
+
+  const frame =
+    document.getElementById("skeleton-frame");
+
+  // Guardar automáticamente el título original
+  const tituloOriginal = document.title;
+
+  // Mostrar título fijo del esqueleto
+  document.title = "█████ ";
+
+  // Cargar el esqueleto externo
+  fetch(URL_HTML)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.text();
+    })
+    .then(html => {
+      frame.srcdoc = html;
+    })
+    .catch(error => {
+      console.error("Error cargando Skeleton:", error);
+    });
+
+  // Esperar a que termine la carga de la página original
+  window.addEventListener("load", () => {
+
+    // Recuperar automáticamente el título original
+    document.title = tituloOriginal;
+
+    // Ocultar el esqueleto
+    setTimeout(() => {
+      container.classList.add("oculto");
+    }, 200);
+
+    // Mostrar el anuncio cinco segundos después
+    setTimeout(() => {
+      const anuncio =
+        document.getElementById("after-element");
+
+      if (anuncio) {
+        anuncio.style.display = "block";
+      }
+    }, 5000);
+
+  }, { once: true });
+
+})();
+</script>
+
+<!-- █████ -->
+
 <body>
 <main>
 
 <!-- Ad -->
+<div id="after-element">
 <details class="ad-container" open>
   <summary></summary>
 
@@ -824,14 +923,15 @@ glass-button{
 
   </div>
 </details>
+</div>
 <!-- /Ad -->
 
 <h1>Tránsitos de carta natal</h1>
-<p>Nuestra herramienta permite visualizar los tránsitos de una carta natal en cualquier fecha. A diferencia de <a href="https://grupovenus.com/" target="_blank" rel="noopener noreferrer">Grupo Venus</a> que tiene un límite de tiempo en el plan gratuito, nuestra herramienta permite visualizar en cualquier fecha totalmente gratis.<br>
+<p>Nuestra herramienta permite visualizar los tránsitos de una carta natal en cualquier fecha. A diferencia de <a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenus/" target="_blank" rel="noopener noreferrer">Grupo Venus</a> que tiene un límite de tiempo en el plan gratuito, nuestra herramienta permite visualizar en cualquier fecha totalmente gratis.<br>
 Se muestra 7 días de franja de vista previa, el día seleccionado se mostrará como el día central de una semana. Puede ver el número del día y mes en la parte inferior del visualizador de gráficas.<br>
-Si pulsa sobre el símbolo de un aspecto situado en la parte izquierda del gráfico, podrá ver la interpretación del mismo en Grupo Venus.<br>Cuando un planeta esté retrógrado, la gráfica aparecerá con la parte inferior blanca.<br><br>Más información en <a href="https://grupovenus.com/ayudagraf.htm" target="_blank" rel="noopener noreferrer">ayuda</a>.<br><br><font size="20"><a href="https://grupovenus.com/cursos/#conceptos" target="_blank" rel="noopener noreferrer">GUÍA DE SÍMBOLOS</a></font>
+Si pulsa sobre el símbolo de un aspecto situado en la parte izquierda del gráfico, podrá ver la interpretación del mismo en Grupo Venus.<br>Cuando un planeta esté retrógrado, la gráfica aparecerá con la parte inferior blanca.<br><br>Más información en <a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenusHelp/" target="_blank" rel="noopener noreferrer">ayuda</a>.<br><br><font size="20"><a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenusSymbol/" target="_blank" rel="noopener noreferrer">GUÍA DE SÍMBOLOS</a></font>
 <br><br><font size="20">Si conoce la hora de nacimiento, puede consultar sus casas astrológicas <a href="https://oracleweb-gvtransithome.netlify.app/" target="_blank" rel="noopener noreferrer">aquí</a>.</font>
-<br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM" target="_blank" rel="noopener noreferrer">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
+<br><br><a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenusTable/" target="_blank" rel="noopener noreferrer">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
 <br><br>Un proyecto de <a href="https://oracleweb.netlify.app/">Oracle Web</a>.</p>
 
 <glass-surface
